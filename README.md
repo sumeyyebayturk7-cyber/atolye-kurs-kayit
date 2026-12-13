@@ -22,6 +22,6 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 
 ## Kullanılan Teknolojiler
 
-- C# / .NET
+- C# / .NET 10.0
 - Windows Forms
 - MySQL
