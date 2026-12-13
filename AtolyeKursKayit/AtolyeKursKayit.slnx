@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AtolyeKursKayit.BLL/AtolyeKursKayit.BLL.csproj" Id="b004972c-1b34-4e49-8ee2-e35c7a4e9719" />
+  <Project Path="AtolyeKursKayit.DAL/AtolyeKursKayit.DAL.csproj" Id="5cc7d527-a770-4197-89d6-66b727b2fc2a" />
+  <Project Path="AtolyeKursKayit.Entities/AtolyeKursKayit.Entities.csproj" Id="cf950042-0a54-45d9-b069-cf7c03485d23" />
+  <Project Path="AtolyeKursKayit.UI/AtolyeKursKayit.UI.csproj" />
+</Solution>
