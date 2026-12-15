@@ -1,0 +1,103 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using AtolyeKursKayit.DAL;
+using AtolyeKursKayit.Entities;
+
+namespace AtolyeKursKayit.BLL
+{
+    public class KursServisi
+    {
+        private readonly IKursDeposu _kursDeposu;
+
+        public KursServisi(IKursDeposu kursDeposu)
+        {
+            _kursDeposu = kursDeposu;
+        }
+
+        public IslemSonucu Ekle(Kurs kurs)
+        {
+            kurs.Aktif = true;
+
+            IslemSonucu? hata = KurallariKontrolEt(kurs);
+            if (hata != null)
+                return hata;
+
+            kurs.Ad = kurs.Ad.Trim();
+            _kursDeposu.Ekle(kurs);
+            return IslemSonucu.Basari("Kurs eklendi.");
+        }
+
+        public IslemSonucu Guncelle(Kurs kurs)
+        {
+            IslemSonucu? hata = KurallariKontrolEt(kurs);
+            if (hata != null)
+                return hata;
+
+            kurs.Ad = kurs.Ad.Trim();
+            _kursDeposu.Guncelle(kurs);
+            return IslemSonucu.Basari("Kurs güncellendi.");
+        }
+
+        public IslemSonucu PasifeAl(int kursId)
+        {
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kursId);
+            if (kurs == null)
+                return IslemSonucu.Hata("Kurs bulunamadı.");
+
+            if (!kurs.Aktif)
+                return IslemSonucu.Hata("Bu kurs zaten pasif.");
+
+            kurs.Aktif = false;
+            _kursDeposu.Guncelle(kurs);
+            return IslemSonucu.Basari("Kurs pasife alındı.");
+        }
+
+        public List<Kurs> Listele()
+        {
+            return _kursDeposu.Listele();
+        }
+
+        public List<Kurs> AdaGoreAra(string arananMetin)
+        {
+            if (string.IsNullOrWhiteSpace(arananMetin))
+                return _kursDeposu.Listele();
+
+            return _kursDeposu.Listele()
+                .Where(k => k.Ad.Contains(arananMetin.Trim(), StringComparison.CurrentCultureIgnoreCase))
+                .ToList();
+        }
+
+        private IslemSonucu? KurallariKontrolEt(Kurs kurs)
+        {
+            if (string.IsNullOrWhiteSpace(kurs.Ad))
+                return IslemSonucu.Hata("Kurs adı boş bırakılamaz.");
+
+            if (kurs.SalonId <= 0)
+                return IslemSonucu.Hata("Salon seçilmelidir.");
+
+            if (kurs.EgitmenId <= 0)
+                return IslemSonucu.Hata("Eğitmen seçilmelidir.");
+
+            if (kurs.Bitis <= kurs.Baslangic)
+                return IslemSonucu.Hata("Bitiş saati başlangıç saatinden sonra olmalıdır.");
+
+            if (kurs.Kontenjan <= 0)
+                return IslemSonucu.Hata("Kontenjan 0'dan büyük olmalıdır.");
+
+            if (kurs.Aktif)
+            {
+                Kurs? cakisan = _kursDeposu.Listele().FirstOrDefault(diger =>
+                    diger.Id != kurs.Id &&
+                    diger.Aktif &&
+                    diger.SalonId == kurs.SalonId &&
+                    kurs.CakisiyorMu(diger));
+
+                if (cakisan != null)
+                    return IslemSonucu.Hata($"Bu salonda aynı saatte \"{cakisan.Ad}\" kursu var.");
+            }
+
+            return null;
+        }
+    }
+}
