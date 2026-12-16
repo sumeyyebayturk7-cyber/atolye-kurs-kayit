@@ -59,11 +59,74 @@ namespace AtolyeKursKayit.BLL
             return IslemSonucu.Basari("Kursa kaydınız yapıldı.");
         }
 
+        public IslemSonucu IptalEt(int kayitId)
+        {
+            Kayit? kayit = _kayitDeposu.Listele().FirstOrDefault(k => k.Id == kayitId);
+            if (kayit == null)
+                return IslemSonucu.Hata("Kayıt bulunamadı.");
+
+            KayitDurumu oncekiDurum = kayit.Durum;
+
+            if (!kayit.IptalEt())
+                return IslemSonucu.Hata("Bu kayıt zaten iptal edilmiş.");
+
+            _kayitDeposu.Guncelle(kayit);
+
+            if (oncekiDurum == KayitDurumu.Kayitli || oncekiDurum == KayitDurumu.OnayBekliyor)
+                SiradakineYerTeklifEt(kayit.KursId);
+
+            return IslemSonucu.Basari("Kaydınız iptal edildi.");
+        }
+
+        public IslemSonucu YerTeklifiniKabulEt(int kayitId)
+        {
+            Kayit? kayit = _kayitDeposu.Listele().FirstOrDefault(k => k.Id == kayitId);
+            if (kayit == null)
+                return IslemSonucu.Hata("Kayıt bulunamadı.");
+
+            if (!kayit.OnayVer())
+                return IslemSonucu.Hata("Bu kayıt için bekleyen bir yer teklifi yok.");
+
+            _kayitDeposu.Guncelle(kayit);
+            return IslemSonucu.Basari("Katılımınız onaylandı. Kursa kaydınız yapıldı.");
+        }
+
+        public IslemSonucu YerTeklifiniReddet(int kayitId)
+        {
+            Kayit? kayit = _kayitDeposu.Listele().FirstOrDefault(k => k.Id == kayitId);
+            if (kayit == null)
+                return IslemSonucu.Hata("Kayıt bulunamadı.");
+
+            if (kayit.Durum != KayitDurumu.OnayBekliyor)
+                return IslemSonucu.Hata("Bu kayıt için bekleyen bir yer teklifi yok.");
+
+            kayit.IptalEt();
+            _kayitDeposu.Guncelle(kayit);
+            SiradakineYerTeklifEt(kayit.KursId);
+
+            return IslemSonucu.Basari("Yer teklifini reddettiniz. Yer, bekleme listesindeki sıradaki kişiye teklif edildi.");
+        }
+
         public List<Kayit> KatilimcininKayitlari(int katilimciId)
         {
             return _kayitDeposu.Listele()
                 .Where(k => k.KatilimciId == katilimciId)
                 .ToList();
+        }
+
+        private void SiradakineYerTeklifEt(int kursId)
+        {
+            Kayit? siradaki = _kayitDeposu.Listele()
+                .Where(k => k.KursId == kursId && k.Durum == KayitDurumu.Beklemede)
+                .OrderBy(k => k.KayitZamani)
+                .ThenBy(k => k.Id)
+                .FirstOrDefault();
+
+            if (siradaki == null)
+                return;
+
+            siradaki.YerTeklifEt();
+            _kayitDeposu.Guncelle(siradaki);
         }
     }
 }
