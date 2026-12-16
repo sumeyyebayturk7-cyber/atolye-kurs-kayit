@@ -95,6 +95,15 @@ namespace AtolyeKursKayit.BLL
 
                 if (cakisan != null)
                     return IslemSonucu.Hata($"Bu salonda aynı saatte \"{cakisan.Ad}\" kursu var.");
+
+                Kurs? egitmeninDigerKursu = _kursDeposu.Listele().FirstOrDefault(diger =>
+                diger.Id != kurs.Id &&
+                diger.Aktif &&
+                diger.EgitmenId == kurs.EgitmenId &&
+                kurs.CakisiyorMu(diger));
+
+                if (egitmeninDigerKursu != null)
+                    return IslemSonucu.Hata($"Bu eğitmenin aynı saatte \"{egitmeninDigerKursu.Ad}\" kursu var. Bir eğitmen aynı anda iki kursta olamaz.");
             }
 
             return null;
