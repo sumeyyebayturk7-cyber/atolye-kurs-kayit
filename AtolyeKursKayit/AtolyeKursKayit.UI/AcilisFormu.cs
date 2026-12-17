@@ -1,4 +1,5 @@
 using AtolyeKursKayit.BLL;
+using AtolyeKursKayit.UI;
 
 namespace AtolyeKursKayit.UI
 {
@@ -18,7 +19,8 @@ namespace AtolyeKursKayit.UI
 
         private void btnKatilimci_Click(object sender, EventArgs e)
         {
-
+            using var pencere = new KatilimciGirisFormu(_servisler);
+            pencere.ShowDialog(this);
         }
 
         private void BtnCalisan_Click(object? sender, EventArgs e)
@@ -28,3 +30,4 @@ namespace AtolyeKursKayit.UI
         }
     }
 }
+
