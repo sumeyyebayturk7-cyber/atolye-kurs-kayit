@@ -52,6 +52,7 @@
             btnSalonlar.TabIndex = 1;
             btnSalonlar.Text = "Salonlar";
             btnSalonlar.UseVisualStyleBackColor = true;
+            btnSalonlar.Click += BtnSalonlar_Click;
             // 
             // btnKurslar
             // 
@@ -61,7 +62,6 @@
             btnKurslar.TabIndex = 2;
             btnKurslar.Text = "Kurslar";
             btnKurslar.UseVisualStyleBackColor = true;
-            
             // 
             // btnGruplar
             // 
