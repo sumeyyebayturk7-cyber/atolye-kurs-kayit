@@ -1,0 +1,95 @@
+﻿using System.Linq;
+using AtolyeKursKayit.BLL;
+using AtolyeKursKayit.Entities;
+
+namespace AtolyeKursKayit.UI
+{
+    public partial class KursListesiFormu : Form
+    {
+        private readonly Servisler _servisler;
+        private readonly Katilimci _katilimci;
+        private List<Kurs> _gosterilenKurslar = new List<Kurs>();
+
+        public KursListesiFormu(Servisler servisler, Katilimci katilimci)
+        {
+            InitializeComponent();
+            _servisler = servisler;
+            _katilimci = katilimci;
+
+            lblBaslik.Text = $"Merhaba, {_katilimci.Ad} {_katilimci.Soyad}! Bir kurs seçip \"Kayıt ol\"a basın.";
+            cmbTur.SelectedIndex = 0;
+            ListeyiYenile();
+        }
+
+        private void ListeyiYenile()
+        {
+            List<Kurs> kurslar = _servisler.Kurs.Listele();
+            List<Salon> salonlar = _servisler.Salon.Listele();
+            List<Calisan> egitmenler = _servisler.Atolye.Egitmenler();
+
+            if (cmbTur.SelectedIndex > 0)
+            {
+                string secilenTur = cmbTur.SelectedItem?.ToString() ?? "";
+                kurslar = kurslar.Where(k => k.Ad == secilenTur).ToList();
+            }
+
+            _gosterilenKurslar = kurslar
+                .OrderByDescending(k => k.Aktif)
+                .ThenBy(k => k.Tarih)
+                .ThenBy(k => k.Baslangic)
+                .ToList();
+
+            lstKurslar.Items.Clear();
+
+            foreach (Kurs k in _gosterilenKurslar)
+            {
+                string salonAdi = salonlar.FirstOrDefault(s => s.Id == k.SalonId)?.Ad ?? "-";
+
+                Calisan? egitmen = egitmenler.FirstOrDefault(c => c.Id == k.EgitmenId);
+                string egitmenAdi = egitmen == null ? "-" : $"{egitmen.Ad} {egitmen.Soyad}";
+
+                string durum = DurumYazisi(k);
+
+                lstKurslar.Items.Add($"{k.Ad} · {k.Tarih:dd.MM.yyyy} · {k.Baslangic:hh\\:mm}-{k.Bitis:hh\\:mm} · {salonAdi} · {egitmenAdi} · {durum}");
+            }
+        }
+
+        private string DurumYazisi(Kurs kurs)
+        {
+            if (!kurs.Aktif)
+                return "KAYIT KAPALI";
+
+            GrupOzeti? ozet = _servisler.Atolye.GunlukGruplar(kurs.Tarih).FirstOrDefault(g => g.KursId == kurs.Id);
+            int bosYer = ozet?.BosYer ?? kurs.Kontenjan;
+
+            if (bosYer > 0)
+                return $"{bosYer} boş yer";
+
+            return "DOLU (bekleme listesine alınırsınız)";
+        }
+
+        private void CmbTur_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            ListeyiYenile();
+        }
+
+        private void BtnKayitOl_Click(object? sender, EventArgs e)
+        {
+            if (lstKurslar.SelectedIndex < 0)
+            {
+                MessageBox.Show("Lütfen listeden bir kurs seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Kurs secili = _gosterilenKurslar[lstKurslar.SelectedIndex];
+            IslemSonucu sonuc = _servisler.Kayit.KayitOl(_katilimci.Id, secili.Id);
+
+            if (sonuc.Basarili)
+                MessageBox.Show(sonuc.Mesaj, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+                MessageBox.Show(sonuc.Mesaj, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            ListeyiYenile();
+        }
+    }
+}

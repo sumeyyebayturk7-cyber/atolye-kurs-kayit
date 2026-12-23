@@ -60,7 +60,9 @@ namespace AtolyeKursKayit.UI
             }
 
             Katilimci secilen = _katilimcilar[lstKatilimcilar.SelectedIndex];
-            MessageBox.Show($"Hoş geldiniz, {secilen.Ad} {secilen.Soyad}!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            using var pencere = new KursListesiFormu(_servisler, secilen);
+            pencere.ShowDialog(this);
         }
     }
 }
