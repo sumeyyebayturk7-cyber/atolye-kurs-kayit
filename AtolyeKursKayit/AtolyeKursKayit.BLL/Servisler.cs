@@ -19,7 +19,7 @@ namespace AtolyeKursKayit.BLL
             ICalisanDeposu calisanDeposu = new BellekCalisanDeposu();
 
             Salon = new SalonServisi(salonDeposu, kursDeposu);
-            Kurs = new KursServisi(kursDeposu);
+            Kurs = new KursServisi(kursDeposu, kayitDeposu);
             Katilimci = new KatilimciServisi(katilimciDeposu);
             Kayit = new KayitServisi(kayitDeposu, kursDeposu, katilimciDeposu);
             Atolye = new AtolyeServisi(kursDeposu, kayitDeposu, salonDeposu, calisanDeposu, katilimciDeposu);

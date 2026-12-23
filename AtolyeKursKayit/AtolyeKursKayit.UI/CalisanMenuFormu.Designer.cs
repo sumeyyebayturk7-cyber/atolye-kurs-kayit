@@ -62,6 +62,7 @@
             btnKurslar.TabIndex = 2;
             btnKurslar.Text = "Kurslar";
             btnKurslar.UseVisualStyleBackColor = true;
+            btnKurslar.Click += BtnKurslar_Click;
             // 
             // btnGruplar
             // 
