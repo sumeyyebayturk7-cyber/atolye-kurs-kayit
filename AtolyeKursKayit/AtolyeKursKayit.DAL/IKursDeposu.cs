@@ -8,5 +8,10 @@ namespace AtolyeKursKayit.DAL
         void Ekle(Kurs kurs);
         List<Kurs> Listele();
         void Guncelle(Kurs kurs);
+        void Sil(int id);
+
+
+
+
     }
 }

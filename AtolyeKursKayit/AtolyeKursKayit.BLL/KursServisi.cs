@@ -9,10 +9,12 @@ namespace AtolyeKursKayit.BLL
     public class KursServisi
     {
         private readonly IKursDeposu _kursDeposu;
+        private readonly IKayitDeposu _kayitDeposu;
 
-        public KursServisi(IKursDeposu kursDeposu)
+        public KursServisi(IKursDeposu kursDeposu, IKayitDeposu kayitDeposu)
         {
             _kursDeposu = kursDeposu;
+            _kayitDeposu = kayitDeposu;
         }
 
         public IslemSonucu Ekle(Kurs kurs)
@@ -51,6 +53,20 @@ namespace AtolyeKursKayit.BLL
             kurs.Aktif = false;
             _kursDeposu.Guncelle(kurs);
             return IslemSonucu.Basari("Kurs pasife alındı.");
+        }
+
+        public IslemSonucu Sil(int kursId)
+        {
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kursId);
+            if (kurs == null)
+                return IslemSonucu.Hata("Kurs bulunamadı.");
+
+            bool kayitVar = _kayitDeposu.Listele().Any(k => k.KursId == kursId);
+            if (kayitVar)
+                return IslemSonucu.Hata("Bu kursa ait kayıt olduğu için kurs silinemez. Bunun yerine pasife alabilirsiniz.");
+
+            _kursDeposu.Sil(kursId);
+            return IslemSonucu.Basari("Kurs silindi.");
         }
 
         public List<Kurs> Listele()

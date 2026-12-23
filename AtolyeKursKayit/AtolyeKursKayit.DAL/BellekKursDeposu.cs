@@ -36,5 +36,14 @@ namespace AtolyeKursKayit.DAL
                 mevcut.Aktif = kurs.Aktif;
             }
         }
+
+        public void Sil(int id)
+        {
+            Kurs? silinecek = _kurslar.FirstOrDefault(k => k.Id == id);
+            if (silinecek != null)
+            {
+                _kurslar.Remove(silinecek);
+            }
+        }
     }
 }

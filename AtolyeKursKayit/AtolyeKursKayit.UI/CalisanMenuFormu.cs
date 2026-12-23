@@ -11,5 +11,17 @@ namespace AtolyeKursKayit.UI
             InitializeComponent();
             _servisler = servisler;
         }
+
+        private void BtnSalonlar_Click(object? sender, EventArgs e)
+        {
+            using var pencere = new SalonFormu(_servisler);
+            pencere.ShowDialog(this);
+        }
+
+        private void BtnKurslar_Click(object? sender, EventArgs e)
+        {
+            using var pencere = new KursFormu(_servisler);
+            pencere.ShowDialog(this);
+        }
     }
 }
