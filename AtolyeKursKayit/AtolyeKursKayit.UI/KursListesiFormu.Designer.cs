@@ -33,6 +33,7 @@
             cmbTur = new ComboBox();
             lstKurslar = new ListBox();
             btnKayitOl = new Button();
+            btnKayitlarim = new Button();
             SuspendLayout();
             // 
             // lblBaslik
@@ -83,11 +84,22 @@
             btnKayitOl.UseVisualStyleBackColor = true;
             btnKayitOl.Click += BtnKayitOl_Click;
             // 
+            // btnKayitlarim
+            // 
+            btnKayitlarim.Location = new Point(220, 410);
+            btnKayitlarim.Name = "btnKayitlarim";
+            btnKayitlarim.Size = new Size(180, 35);
+            btnKayitlarim.TabIndex = 5;
+            btnKayitlarim.Text = "Kayıtlarım";
+            btnKayitlarim.UseVisualStyleBackColor = true;
+            btnKayitlarim.Click += BtnKayitlarim_Click;
+            // 
             // KursListesiFormu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(780, 460);
+            Controls.Add(btnKayitlarim);
             Controls.Add(btnKayitOl);
             Controls.Add(lstKurslar);
             Controls.Add(cmbTur);
@@ -107,5 +119,6 @@
         private ComboBox cmbTur;
         private ListBox lstKurslar;
         private Button btnKayitOl;
+        private Button btnKayitlarim;
     }
 }
