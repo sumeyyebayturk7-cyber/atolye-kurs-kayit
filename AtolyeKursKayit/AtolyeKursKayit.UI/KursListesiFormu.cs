@@ -91,5 +91,12 @@ namespace AtolyeKursKayit.UI
 
             ListeyiYenile();
         }
+
+        private void BtnKayitlarim_Click(object? sender, EventArgs e)
+        {
+            using var pencere = new KayitlarimFormu(_servisler, _katilimci);
+            pencere.ShowDialog(this);
+            ListeyiYenile();
+        }
     }
 }
