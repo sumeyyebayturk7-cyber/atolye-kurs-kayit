@@ -16,7 +16,7 @@ namespace AtolyeKursKayit.UI
             _servisler = servisler;
             _katilimci = katilimci;
 
-            lblBaslik.Text = $"Merhaba, {_katilimci.Ad} {_katilimci.Soyad}! Bir kurs seçip \"Kayıt ol\"a basın.";
+            lblBaslik.Text = $"Merhaba, {_katilimci.Ad}!";
             cmbTur.SelectedIndex = 0;
             ListeyiYenile();
         }
@@ -97,6 +97,18 @@ namespace AtolyeKursKayit.UI
             using var pencere = new KayitlarimFormu(_servisler, _katilimci);
             pencere.ShowDialog(this);
             ListeyiYenile();
+        }
+
+        private void OrtaDugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_mavi;
+        }
+
+        private void OrtaDugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_koyu;
         }
     }
 }

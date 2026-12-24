@@ -1,4 +1,5 @@
-﻿using AtolyeKursKayit.BLL;
+﻿using System.Globalization;
+using AtolyeKursKayit.BLL;
 using AtolyeKursKayit.Entities;
 
 namespace AtolyeKursKayit.UI
@@ -15,6 +16,13 @@ namespace AtolyeKursKayit.UI
             ListeyiYenile();
         }
 
+        private static DateTime? TarihOku(MaskedTextBox kutu)
+        {
+            if (DateTime.TryParseExact(kutu.Text, "ddMMyyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime tarih))
+                return tarih;
+            return null;
+        }
+
         private void ListeyiYenile()
         {
             _katilimcilar = _servisler.Katilimci.Listele();
@@ -28,11 +36,18 @@ namespace AtolyeKursKayit.UI
 
         private void BtnKaydet_Click(object? sender, EventArgs e)
         {
+            DateTime? dogumTarihi = TarihOku(mtbDogumTarihi);
+            if (dogumTarihi == null)
+            {
+                MessageBox.Show("Doğum tarihi gg.aa.yyyy biçiminde olmalıdır.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             Katilimci yeni = new Katilimci
             {
                 Ad = txtAd.Text,
                 Soyad = txtSoyad.Text,
-                DogumTarihi = dtpDogumTarihi.Value.Date
+                DogumTarihi = dogumTarihi.Value
             };
 
             IslemSonucu sonuc = _servisler.Katilimci.Kaydet(yeni);
@@ -42,6 +57,7 @@ namespace AtolyeKursKayit.UI
                 MessageBox.Show(sonuc.Mesaj, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtAd.Clear();
                 txtSoyad.Clear();
+                mtbDogumTarihi.Clear();
                 ListeyiYenile();
                 lstKatilimcilar.SelectedIndex = lstKatilimcilar.Items.Count - 1;
             }
@@ -63,6 +79,18 @@ namespace AtolyeKursKayit.UI
 
             using var pencere = new KursListesiFormu(_servisler, secilen);
             pencere.ShowDialog(this);
+        }
+
+        private void GenisDugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_genis_mavi;
+        }
+
+        private void GenisDugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_genis_koyu;
         }
     }
 }

@@ -16,7 +16,7 @@ namespace AtolyeKursKayit.UI
             _servisler = servisler;
             _katilimci = katilimci;
 
-            lblBaslik.Text = $"{_katilimci.Ad} {_katilimci.Soyad}: kayıtlarınız";
+            lblAlt.Text = $"{_katilimci.Ad} {_katilimci.Soyad}: tüm kayıtlarınız.";
             ListeyiYenile();
         }
 
@@ -110,6 +110,18 @@ namespace AtolyeKursKayit.UI
 
             SonucuGoster(_servisler.Kayit.YerTeklifiniReddet(kayit.Id));
             ListeyiYenile();
+        }
+
+        private void OrtaDugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_mavi;
+        }
+
+        private void OrtaDugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_koyu;
         }
     }
 }
