@@ -1,4 +1,5 @@
-﻿using AtolyeKursKayit.BLL;
+﻿using System.Globalization;
+using AtolyeKursKayit.BLL;
 
 namespace AtolyeKursKayit.UI
 {
@@ -10,15 +11,29 @@ namespace AtolyeKursKayit.UI
         {
             InitializeComponent();
             _servisler = servisler;
-            dtpTarih.Value = DateTime.Today;
+            mtbTarih.Text = DateTime.Today.ToString("ddMMyyyy");
             ListeyiYenile();
+        }
+
+        private static DateTime? TarihOku(MaskedTextBox kutu)
+        {
+            if (DateTime.TryParseExact(kutu.Text, "ddMMyyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime tarih))
+                return tarih;
+            return null;
         }
 
         private void ListeyiYenile()
         {
-            List<GrupOzeti> gruplar = _servisler.Atolye.GunlukGruplar(dtpTarih.Value.Date);
             lstGruplar.Items.Clear();
 
+            DateTime? tarih = TarihOku(mtbTarih);
+            if (tarih == null)
+            {
+                lblOzet.Text = "Tarihi gg.aa.yyyy biçiminde yazın.";
+                return;
+            }
+
+            List<GrupOzeti> gruplar = _servisler.Atolye.GunlukGruplar(tarih.Value);
             int toplamKayitli = 0;
 
             foreach (GrupOzeti g in gruplar)
@@ -37,7 +52,7 @@ namespace AtolyeKursKayit.UI
                 lblOzet.Text = $"Bu gün {gruplar.Count} kurs var, toplam {toplamKayitli} kişi kayıtlı.";
         }
 
-        private void DtpTarih_ValueChanged(object? sender, EventArgs e)
+        private void MtbTarih_TextChanged(object? sender, EventArgs e)
         {
             ListeyiYenile();
         }

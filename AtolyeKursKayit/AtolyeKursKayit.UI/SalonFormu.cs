@@ -97,5 +97,17 @@ namespace AtolyeKursKayit.UI
             if (sonuc.Basarili)
                 ListeyiYenile();
         }
+
+        private void GenisDugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_genis_mavi;
+        }
+
+        private void GenisDugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_genis_koyu;
+        }
     }
 }

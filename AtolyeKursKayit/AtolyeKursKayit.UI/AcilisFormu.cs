@@ -1,5 +1,4 @@
 using AtolyeKursKayit.BLL;
-using AtolyeKursKayit.UI;
 
 namespace AtolyeKursKayit.UI
 {
@@ -28,6 +27,17 @@ namespace AtolyeKursKayit.UI
             using var pencere = new CalisanMenuFormu(_servisler);
             pencere.ShowDialog(this);
         }
+
+        private void Dugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.acilis_dugme_mavi;
+        }
+
+        private void Dugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.acilis_dugme_koyu;
+        }
     }
 }
-

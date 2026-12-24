@@ -88,5 +88,17 @@ namespace AtolyeKursKayit.UI
         {
             YoklamaYap(false);
         }
+
+        private void OrtaDugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_mavi;
+        }
+
+        private void OrtaDugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_koyu;
+        }
     }
 }
