@@ -1,4 +1,5 @@
-﻿using AtolyeKursKayit.BLL;
+﻿using System.Globalization;
+using AtolyeKursKayit.BLL;
 using AtolyeKursKayit.Entities;
 
 namespace AtolyeKursKayit.UI
@@ -14,8 +15,16 @@ namespace AtolyeKursKayit.UI
         {
             InitializeComponent();
             _servisler = servisler;
+            mtbTarih.Text = DateTime.Today.ToString("ddMMyyyy");
             AcilirListeleriDoldur();
             ListeyiYenile();
+        }
+
+        private static DateTime? TarihOku(MaskedTextBox kutu)
+        {
+            if (DateTime.TryParseExact(kutu.Text, "ddMMyyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime tarih))
+                return tarih;
+            return null;
         }
 
         private void AcilirListeleriDoldur()
@@ -65,11 +74,24 @@ namespace AtolyeKursKayit.UI
                 return null;
             }
 
+            DateTime? tarih = TarihOku(mtbTarih);
+            if (tarih == null)
+            {
+                MessageBox.Show("Tarih gg.aa.yyyy biçiminde olmalıdır.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+
+            if (cmbBaslangic.SelectedIndex < 0 || cmbBitis.SelectedIndex < 0)
+            {
+                MessageBox.Show("Lütfen başlangıç ve bitiş saatini seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+
             Kurs kurs = new Kurs();
             kurs.Ad = cmbKursAdi.SelectedItem?.ToString() ?? "";
-            kurs.Tarih = dtpTarih.Value.Date;
-            kurs.Baslangic = new TimeSpan(dtpBaslangic.Value.Hour, dtpBaslangic.Value.Minute, 0);
-            kurs.Bitis = new TimeSpan(dtpBitis.Value.Hour, dtpBitis.Value.Minute, 0);
+            kurs.Tarih = tarih.Value;
+            kurs.Baslangic = TimeSpan.ParseExact(cmbBaslangic.SelectedItem!.ToString()!, "hh\\:mm", CultureInfo.InvariantCulture);
+            kurs.Bitis = TimeSpan.ParseExact(cmbBitis.SelectedItem!.ToString()!, "hh\\:mm", CultureInfo.InvariantCulture);
             kurs.SalonId = cmbSalon.SelectedIndex >= 0 ? _salonlar[cmbSalon.SelectedIndex].Id : 0;
             kurs.EgitmenId = cmbEgitmen.SelectedIndex >= 0 ? _egitmenler[cmbEgitmen.SelectedIndex].Id : 0;
             kurs.Kontenjan = kontenjan;
@@ -101,9 +123,9 @@ namespace AtolyeKursKayit.UI
                 return;
 
             cmbKursAdi.SelectedItem = k.Ad;
-            dtpTarih.Value = k.Tarih;
-            dtpBaslangic.Value = DateTime.Today + k.Baslangic;
-            dtpBitis.Value = DateTime.Today + k.Bitis;
+            mtbTarih.Text = k.Tarih.ToString("ddMMyyyy");
+            cmbBaslangic.SelectedItem = k.Baslangic.ToString("hh\\:mm");
+            cmbBitis.SelectedItem = k.Bitis.ToString("hh\\:mm");
             cmbSalon.SelectedIndex = _salonlar.FindIndex(s => s.Id == k.SalonId);
             cmbEgitmen.SelectedIndex = _egitmenler.FindIndex(c => c.Id == k.EgitmenId);
             txtKontenjan.Text = k.Kontenjan.ToString();
@@ -174,6 +196,18 @@ namespace AtolyeKursKayit.UI
 
             if (sonuc.Basarili)
                 ListeyiYenile();
+        }
+
+        private void OrtaDugme_MouseEnter(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_mavi;
+        }
+
+        private void OrtaDugme_MouseLeave(object? sender, EventArgs e)
+        {
+            Button dugme = (Button)sender!;
+            dugme.BackgroundImage = Properties.Resources.dugme_orta_koyu;
         }
     }
 }
