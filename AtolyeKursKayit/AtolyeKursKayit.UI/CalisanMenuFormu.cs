@@ -23,5 +23,17 @@ namespace AtolyeKursKayit.UI
             using var pencere = new KursFormu(_servisler);
             pencere.ShowDialog(this);
         }
+
+        private void BtnGruplar_Click(object? sender, EventArgs e)
+        {
+            using var pencere = new AtolyeGruplariFormu(_servisler);
+            pencere.ShowDialog(this);
+        }
+
+        private void BtnYoklama_Click(object? sender, EventArgs e)
+        {
+            using var pencere = new YoklamaFormu(_servisler);
+            pencere.ShowDialog(this);
+        }
     }
 }

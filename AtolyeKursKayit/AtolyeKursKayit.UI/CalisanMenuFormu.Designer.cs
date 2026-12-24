@@ -72,6 +72,7 @@
             btnGruplar.TabIndex = 3;
             btnGruplar.Text = "Atölye Grupları";
             btnGruplar.UseVisualStyleBackColor = true;
+            btnGruplar.Click += BtnGruplar_Click;
             // 
             // btnYoklama
             // 
@@ -81,6 +82,7 @@
             btnYoklama.TabIndex = 4;
             btnYoklama.Text = "Yoklama";
             btnYoklama.UseVisualStyleBackColor = true;
+            btnYoklama.Click += BtnYoklama_Click;
             // 
             // CalisanMenuFormu
             // 
