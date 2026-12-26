@@ -30,16 +30,80 @@ namespace AtolyeKursKayit.BLL
 
         public List<GrupOzeti> GunlukGruplar(DateTime tarih)
         {
+            return Ozetle(_kursDeposu.Listele()
+                .Where(k => k.Aktif && k.Tarih.Date == tarih.Date)
+                .OrderBy(k => k.Baslangic));
+        }
+
+        // Bugünden itibaren en yakın aktif kurslar (bugün bitmiş olanlar hariç).
+        public List<GrupOzeti> YaklasanKurslar(int adet)
+        {
+            DateTime simdi = DateTime.Now;
+            return Ozetle(_kursDeposu.Listele()
+                .Where(k => k.Aktif && k.Tarih.Date.Add(k.Bitis) > simdi)
+                .OrderBy(k => k.Tarih)
+                .ThenBy(k => k.Baslangic)
+                .Take(adet));
+        }
+
+        public int BugunkuKursSayisi()
+        {
+            return _kursDeposu.Listele().Count(k => k.Aktif && k.Tarih.Date == DateTime.Today);
+        }
+
+        // Henüz bitmemiş aktif kursların toplam boş yeri.
+        public int ToplamBosYer()
+        {
+            return YaklasanKurslar(int.MaxValue).Sum(g => g.BosYer);
+        }
+
+        public List<EgitmenOzeti> EgitmenOzetleri()
+        {
+            List<Kurs> bugunkuKurslar = _kursDeposu.Listele()
+                .Where(k => k.Aktif && k.Tarih.Date == DateTime.Today)
+                .ToList();
+
+            return Egitmenler()
+                .Select(e => new EgitmenOzeti
+                {
+                    Id = e.Id,
+                    AdSoyad = AdSoyadBul(e),
+                    Brans = e.Brans,
+                    BugunkuDersSayisi = bugunkuKurslar.Count(k => k.EgitmenId == e.Id),
+                    BasHarfler = BasHarfler(e.Ad, e.Soyad)
+                })
+                .ToList();
+        }
+
+        // Bir eğitmenin henüz bitmemiş kursları (eğitmenin ana sayfası için).
+        public List<GrupOzeti> EgitmeninYaklasanKurslari(int egitmenId, int adet)
+        {
+            DateTime simdi = DateTime.Now;
+            return Ozetle(_kursDeposu.Listele()
+                .Where(k => k.Aktif && k.EgitmenId == egitmenId && k.Tarih.Date.Add(k.Bitis) > simdi)
+                .OrderBy(k => k.Tarih)
+                .ThenBy(k => k.Baslangic)
+                .Take(adet));
+        }
+
+        public static string BasHarfler(string ad, string soyad)
+        {
+            string a = ad.Trim().Length > 0 ? ad.Trim().Substring(0, 1) : "";
+            string s = soyad.Trim().Length > 0 ? soyad.Trim().Substring(0, 1) : "";
+            return (a + s).ToUpper(new System.Globalization.CultureInfo("tr-TR"));
+        }
+
+        private List<GrupOzeti> Ozetle(IEnumerable<Kurs> kurslar)
+        {
             List<Kayit> kayitlar = _kayitDeposu.Listele();
             List<Salon> salonlar = _salonDeposu.Listele();
             List<Calisan> calisanlar = _calisanDeposu.Listele();
 
-            return _kursDeposu.Listele()
-                .Where(k => k.Aktif && k.Tarih.Date == tarih.Date)
-                .OrderBy(k => k.Baslangic)
+            return kurslar
                 .Select(k => new GrupOzeti
                 {
                     KursId = k.Id,
+                    Tarih = k.Tarih,
                     KursAdi = k.Ad,
                     Baslangic = k.Baslangic,
                     Bitis = k.Bitis,

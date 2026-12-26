@@ -175,4 +175,76 @@
   <data name="ortak_arkaplan" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ortak_arkaplan.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="menu_panel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menu_panel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bilgi_kart" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bilgi_kart.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bolum_genis" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bolum_genis.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bolum_dar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bolum_dar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="uyari_serit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\uyari_serit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="menu_secili" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menu_secili.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="menu_hover" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menu_hover.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="avatar_yonetici" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\avatar_yonetici.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="avatar_yonetici_kucuk" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\avatar_yonetici_kucuk.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rozet_yonetici" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\rozet_yonetici.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="avatar_egitmen" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\avatar_egitmen.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="avatar_egitmen_kucuk" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\avatar_egitmen_kucuk.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rozet_egitmen" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\rozet_egitmen.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="avatar_katilimci" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\avatar_katilimci.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="avatar_katilimci_kucuk" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\avatar_katilimci_kucuk.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="rozet_katilimci" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\rozet_katilimci.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nokta_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nokta_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nokta_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nokta_2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nokta_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nokta_3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="adim_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\adim_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="adim_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\adim_2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="adim_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\adim_3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="adim_4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\adim_4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="doluluk_cubuk" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\doluluk_cubuk.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

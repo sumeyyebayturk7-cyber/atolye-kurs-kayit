@@ -5,6 +5,7 @@ namespace AtolyeKursKayit.BLL
     public class GrupOzeti
     {
         public int KursId { get; set; }
+        public DateTime Tarih { get; set; }
         public string KursAdi { get; set; } = "";
         public TimeSpan Baslangic { get; set; }
         public TimeSpan Bitis { get; set; }
