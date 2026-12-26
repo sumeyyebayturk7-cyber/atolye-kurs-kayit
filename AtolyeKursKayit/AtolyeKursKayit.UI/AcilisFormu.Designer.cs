@@ -31,8 +31,8 @@
             lblBaslik = new Label();
             lblAlt = new Label();
             pnlKart = new Panel();
-            btnCalisan = new Button();
-            btnKatilimci = new Button();
+            btnGirisYap = new DuzDugme();
+            btnKayitOl = new DuzDugme();
             pnlKart.SuspendLayout();
             SuspendLayout();
             // 
@@ -58,63 +58,63 @@
             lblAlt.Name = "lblAlt";
             lblAlt.Size = new Size(560, 28);
             lblAlt.TabIndex = 1;
-            lblAlt.Text = "Atölye ve Kısa Kurs Kayıt Sistemi — lütfen kim olduğunuzu seçin.";
+            lblAlt.Text = "Atölye ve Kısa Kurs Kayıt Sistemi — hesabınızla giriş yapın ya da kayıt olun.";
             // 
             // pnlKart
             // 
             pnlKart.BackColor = Color.Transparent;
             pnlKart.BackgroundImage = Properties.Resources.acilis_kart;
             pnlKart.BackgroundImageLayout = ImageLayout.Stretch;
-            pnlKart.Controls.Add(btnCalisan);
-            pnlKart.Controls.Add(btnKatilimci);
-            pnlKart.Location = new Point(60, 180);
+            pnlKart.Controls.Add(btnGirisYap);
+            pnlKart.Controls.Add(btnKayitOl);
+            pnlKart.Location = new Point(100, 200);
             pnlKart.Name = "pnlKart";
-            pnlKart.Size = new Size(780, 320);
+            pnlKart.Size = new Size(700, 200);
             pnlKart.TabIndex = 2;
             // 
-            // btnCalisan
+            // btnGirisYap
             // 
-            btnCalisan.BackColor = Color.Transparent;
-            btnCalisan.BackgroundImage = Properties.Resources.acilis_dugme_koyu;
-            btnCalisan.BackgroundImageLayout = ImageLayout.Stretch;
-            btnCalisan.Cursor = Cursors.Hand;
-            btnCalisan.FlatAppearance.BorderSize = 0;
-            btnCalisan.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            btnCalisan.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            btnCalisan.FlatStyle = FlatStyle.Flat;
-            btnCalisan.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
-            btnCalisan.ForeColor = Color.FromArgb(245, 247, 255);
-            btnCalisan.Location = new Point(40, 50);
-            btnCalisan.Name = "btnCalisan";
-            btnCalisan.Size = new Size(340, 220);
-            btnCalisan.TabIndex = 0;
-            btnCalisan.Text = "Çalışanım / Eğitmenim\r\n\r\nSalon, kurs, grup ve yoklama";
-            btnCalisan.UseVisualStyleBackColor = false;
-            btnCalisan.Click += BtnCalisan_Click;
-            btnCalisan.MouseEnter += Dugme_MouseEnter;
-            btnCalisan.MouseLeave += Dugme_MouseLeave;
+            btnGirisYap.BackColor = Color.Transparent;
+            btnGirisYap.BackgroundImage = Properties.Resources.menu_dugme_koyu;
+            btnGirisYap.BackgroundImageLayout = ImageLayout.Stretch;
+            btnGirisYap.Cursor = Cursors.Hand;
+            btnGirisYap.FlatAppearance.BorderSize = 0;
+            btnGirisYap.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            btnGirisYap.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            btnGirisYap.FlatStyle = FlatStyle.Flat;
+            btnGirisYap.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            btnGirisYap.ForeColor = Color.FromArgb(245, 247, 255);
+            btnGirisYap.Location = new Point(40, 60);
+            btnGirisYap.Name = "btnGirisYap";
+            btnGirisYap.Size = new Size(300, 80);
+            btnGirisYap.TabIndex = 0;
+            btnGirisYap.Text = "Giriş yap";
+            btnGirisYap.UseVisualStyleBackColor = false;
+            btnGirisYap.Click += BtnGirisYap_Click;
+            btnGirisYap.MouseEnter += Dugme_MouseEnter;
+            btnGirisYap.MouseLeave += Dugme_MouseLeave;
             // 
-            // btnKatilimci
+            // btnKayitOl
             // 
-            btnKatilimci.BackColor = Color.Transparent;
-            btnKatilimci.BackgroundImage = Properties.Resources.acilis_dugme_koyu;
-            btnKatilimci.BackgroundImageLayout = ImageLayout.Stretch;
-            btnKatilimci.Cursor = Cursors.Hand;
-            btnKatilimci.FlatAppearance.BorderSize = 0;
-            btnKatilimci.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            btnKatilimci.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            btnKatilimci.FlatStyle = FlatStyle.Flat;
-            btnKatilimci.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
-            btnKatilimci.ForeColor = Color.FromArgb(245, 247, 255);
-            btnKatilimci.Location = new Point(400, 50);
-            btnKatilimci.Name = "btnKatilimci";
-            btnKatilimci.Size = new Size(340, 220);
-            btnKatilimci.TabIndex = 1;
-            btnKatilimci.Text = "Katılımcıyım\r\n\r\nKurslara göz at ve kayıt ol";
-            btnKatilimci.UseVisualStyleBackColor = false;
-            btnKatilimci.Click += btnKatilimci_Click;
-            btnKatilimci.MouseEnter += Dugme_MouseEnter;
-            btnKatilimci.MouseLeave += Dugme_MouseLeave;
+            btnKayitOl.BackColor = Color.Transparent;
+            btnKayitOl.BackgroundImage = Properties.Resources.menu_dugme_koyu;
+            btnKayitOl.BackgroundImageLayout = ImageLayout.Stretch;
+            btnKayitOl.Cursor = Cursors.Hand;
+            btnKayitOl.FlatAppearance.BorderSize = 0;
+            btnKayitOl.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            btnKayitOl.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            btnKayitOl.FlatStyle = FlatStyle.Flat;
+            btnKayitOl.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            btnKayitOl.ForeColor = Color.FromArgb(245, 247, 255);
+            btnKayitOl.Location = new Point(360, 60);
+            btnKayitOl.Name = "btnKayitOl";
+            btnKayitOl.Size = new Size(300, 80);
+            btnKayitOl.TabIndex = 1;
+            btnKayitOl.Text = "Kayıt ol";
+            btnKayitOl.UseVisualStyleBackColor = false;
+            btnKayitOl.Click += BtnKayitOl_Click;
+            btnKayitOl.MouseEnter += Dugme_MouseEnter;
+            btnKayitOl.MouseLeave += Dugme_MouseLeave;
             // 
             // AcilisFormu
             // 
@@ -131,6 +131,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "AcilisFormu";
+            Shown += AcilisFormu_Shown;
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Atölye ve Kısa Kurs Kayıt Sistemi";
             pnlKart.ResumeLayout(false);
@@ -143,7 +144,7 @@
         private Label lblBaslik;
         private Label lblAlt;
         private Panel pnlKart;
-        private Button btnCalisan;
-        private Button btnKatilimci;
+        private DuzDugme btnGirisYap;
+        private DuzDugme btnKayitOl;
     }
 }
