@@ -130,6 +130,34 @@ namespace AtolyeKursKayit.BLL
             return (bugun.Sum(g => g.KayitliSayisi + g.OnayBekleyenSayisi), bugun.Sum(g => g.Kontenjan));
         }
 
+        // ---------------- Çalışan (hazırlık planı) ----------------
+
+        // Bugünden itibaren 'gun' gün için: her gün kaç kişi gelecek (kayıtlı kişiler) ve hangi kurslara.
+        public List<GunPlani> KatilimPlani(int gun)
+        {
+            return Enumerable.Range(0, gun)
+                .Select(i => DateTime.Today.AddDays(i))
+                .Select(t =>
+                {
+                    List<GrupOzeti> kurslar = _atolyeServisi.GunlukGruplar(t);
+                    return new GunPlani
+                    {
+                        Tarih = t,
+                        KisiSayisi = kurslar.Sum(g => g.KayitliSayisi),
+                        KursSayisi = kurslar.Count,
+                        Detay = string.Join(" · ", kurslar.Select(g => $"{g.KursAdi} {g.KayitliSayisi} kişi"))
+                    };
+                })
+                .ToList();
+        }
+
+        // Bugünkü bütün kursların doluluğu (kayıtlı kişi / toplam kontenjan).
+        public (int dolu, int kontenjan) BugunkuDoluluk()
+        {
+            List<GrupOzeti> bugun = _atolyeServisi.GunlukGruplar(DateTime.Today);
+            return (bugun.Sum(g => g.KayitliSayisi), bugun.Sum(g => g.Kontenjan));
+        }
+
         // ---------------- Katılımcı ----------------
 
         // Katılımcıya hatırlatıcılar: yer teklifi, bekleme listesi, yaklaşan kurslar.

@@ -39,7 +39,7 @@ namespace AtolyeKursKayit.UI
         private void MenuyuHazirla()
         {
             bool katilimci = _kullanici.Rol == Rol.Katilimci;
-            bool egitmenVeyaYonetici = _kullanici.Rol != Rol.Katilimci;
+            bool egitmenVeyaYonetici = _kullanici.Rol == Rol.Egitmen || _kullanici.Rol == Rol.Yonetici;
             bool yonetici = _kullanici.Rol == Rol.Yonetici;
 
             bool istatistikHazir = true;
@@ -167,6 +167,12 @@ namespace AtolyeKursKayit.UI
             {
                 KartYaz(3, "Eğitmen sayısı", _servisler.Atolye.Egitmenler().Count.ToString());
                 KartYaz(4, "Toplam aktif kullanıcı", _servisler.Hesap.ToplamAktifKullanici().ToString());
+            }
+            else if (_kullanici.Rol == Rol.Calisan)
+            {
+                List<GunPlani> plan = _servisler.Istatistik.KatilimPlani(7);
+                KartYaz(3, "Bugün gelecek kişi", plan[0].KisiSayisi.ToString());
+                KartYaz(4, "7 günde gelecek kişi", plan.Sum(p => p.KisiSayisi).ToString());
             }
             else if (_kullanici.Rol == Rol.Egitmen)
             {
@@ -314,6 +320,14 @@ namespace AtolyeKursKayit.UI
                     satirlar.Add(("", null, kurs.Ad, null, null, $"{kurs.Tarih.ToString("d MMMM", Turkce)} · {DurumYazisi(k.Durum)}"));
                 }
             }
+            else if (_kullanici.Rol == Rol.Calisan)
+            {
+                // Çalışan isim görmez; sadece gün gün kaç kişi geleceğini görür (hazırlık için).
+                lblAltBaslik.Text = "Bu haftaki katılım";
+                lblAltAciklama.Text = "Gün gün kaç kişi gelecek";
+                foreach (GunPlani p in _servisler.Istatistik.KatilimPlani(7).Where(p => p.KursSayisi > 0).Take(4))
+                    satirlar.Add(("", null, p.Tarih.ToString("d MMMM dddd", Turkce), null, null, $"{p.KisiSayisi} kişi · {p.KursSayisi} kurs"));
+            }
             else
             {
                 lblAltBaslik.Text = "Derslerim";
@@ -378,6 +392,7 @@ namespace AtolyeKursKayit.UI
         {
             if (rol == Rol.Yonetici) return buyuk ? Properties.Resources.avatar_yonetici : Properties.Resources.avatar_yonetici_kucuk;
             if (rol == Rol.Egitmen) return buyuk ? Properties.Resources.avatar_egitmen : Properties.Resources.avatar_egitmen_kucuk;
+            if (rol == Rol.Calisan) return buyuk ? Properties.Resources.avatar_calisan : Properties.Resources.avatar_calisan_kucuk;
             return buyuk ? Properties.Resources.avatar_katilimci : Properties.Resources.avatar_katilimci_kucuk;
         }
 
@@ -385,6 +400,7 @@ namespace AtolyeKursKayit.UI
         {
             if (rol == Rol.Yonetici) return Properties.Resources.rozet_yonetici;
             if (rol == Rol.Egitmen) return Properties.Resources.rozet_egitmen;
+            if (rol == Rol.Calisan) return Properties.Resources.rozet_calisan;
             return Properties.Resources.rozet_katilimci;
         }
 

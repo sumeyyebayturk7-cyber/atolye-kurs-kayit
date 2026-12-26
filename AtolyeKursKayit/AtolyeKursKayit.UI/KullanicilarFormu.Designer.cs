@@ -85,7 +85,7 @@
             lblAlt.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             lblAlt.ForeColor = Color.FromArgb(10, 10, 12);
             lblAlt.Location = new Point(42, 92);
-            lblAlt.Text = "Hesapları görün, eğitmen hesabı açın. Hesaplar silinmez.";
+            lblAlt.Text = "Hesapları görün, eğitmen ve çalışan hesabı açın. Hesaplar silinmez.";
             lblAlt.AutoSize = true;
             // 
             // pnlKart
@@ -161,7 +161,7 @@
             lblBolum1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             lblBolum1.ForeColor = Color.FromArgb(245, 247, 255);
             lblBolum1.Location = new Point(470, 30);
-            lblBolum1.Text = "Eğitmen hesabı aç";
+            lblBolum1.Text = "Eğitmen / çalışan hesabı aç";
             lblBolum1.AutoSize = true;
             // 
             // label2
@@ -172,7 +172,7 @@
             label2.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(154, 160, 174);
             label2.Location = new Point(470, 60);
-            label2.Text = "Hesabı olmayan eğitmen";
+            label2.Text = "Hesabı olmayan eğitmen ya da çalışan";
             label2.AutoSize = true;
             // 
             // pnlHesapsiz

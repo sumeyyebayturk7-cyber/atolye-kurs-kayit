@@ -28,6 +28,8 @@ namespace AtolyeKursKayit.UI
                 YoneticiGorunumu();
             else if (_kullanici.Rol == Rol.Egitmen)
                 EgitmenGorunumu();
+            else if (_kullanici.Rol == Rol.Calisan)
+                CalisanGorunumu();
             else
                 KatilimciGorunumu();
         }
@@ -106,6 +108,37 @@ namespace AtolyeKursKayit.UI
             var (dolu, kontenjan) = ist.EgitmeninBugunkuDolulugu(_kullanici.KisiId);
             GenelHalka("Bugünkü doluluk", dolu, kontenjan, kontenjan == 0 ? "Bugün dersiniz yok" : "Bugünkü derslerinizin kontenjanı");
             PastalariDoldur("Derslerinizin doluluğu", _servisler.Atolye.EgitmeninYaklasanKurslari(_kullanici.KisiId, 5), "Yaklaşan dersiniz yok.");
+        }
+
+        // ---------------- Çalışan ----------------
+
+        // Çalışan isim görmez; hazırlık için sadece sayıları ve yüzdeleri görür.
+        private void CalisanGorunumu()
+        {
+            IstatistikServisi ist = _servisler.Istatistik;
+            lblAlt.Text = "Hazırlık planı: kaç kişi gelecek?";
+
+            List<GunPlani> plan = ist.KatilimPlani(7);
+            var (dolu, kontenjan) = ist.BugunkuDoluluk();
+            KartYaz(1, "Bugün gelecek kişi", plan[0].KisiSayisi.ToString(), "", Color.Empty);
+            KartYaz(2, "Bugünkü kurs", plan[0].KursSayisi.ToString(), "", Color.Empty);
+            KartYaz(3, "7 günde gelecek kişi", plan.Sum(p => p.KisiSayisi).ToString(), "", Color.Empty);
+            KartYaz(4, "Bugünkü doluluk", kontenjan == 0 ? "-" : $"%{Math.Round(100.0 * dolu / kontenjan)}", "", Color.Empty);
+
+            lblSolBaslik.Text = "Önümüzdeki 7 gün";
+            lblSolAlt.Text = "Gün gün kaç kişi gelecek (kursu olan günler)";
+            SatirlariYaz(plan
+                .Where(p => p.KursSayisi > 0)
+                .Select(p => $"{p.Tarih.ToString("d MMMM dddd", Turkce)}: {p.KisiSayisi} kişi  ({p.Detay})")
+                .ToList(), "Önümüzdeki 7 günde kurs yok.");
+
+            GenelHalka("Bugünkü doluluk", dolu, kontenjan, kontenjan == 0 ? "Bugün kurs yok" : "Bugünkü kursların kontenjanı");
+
+            List<GrupOzeti> bugun = _servisler.Atolye.GunlukGruplar(DateTime.Today).Take(5).ToList();
+            if (bugun.Count > 0)
+                PastalariDoldur("Bugünkü kurslar", bugun, "");
+            else
+                PastalariDoldur("Yaklaşan kurslar", ist.KursDoluluklari(5), "Yaklaşan kurs yok.");
         }
 
         // ---------------- Ortak parçalar ----------------
