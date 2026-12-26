@@ -45,18 +45,17 @@ namespace AtolyeKursKayit.BLL
             if (cakisanKurs != null)
                 return IslemSonucu.Hata($"Bu saatte \"{cakisanKurs.Ad}\" kursunuz var. Saatleri çakışan iki kursa kayıt olamazsınız.");
 
-            int doluYer = _kayitDeposu.Listele().Count(k =>
-                k.KursId == kursId &&
-                (k.Durum == KayitDurumu.Kayitli || k.Durum == KayitDurumu.OnayBekliyor));
-
-            if (doluYer >= kurs.Kontenjan)
+            if (!BosYerVarMi(kursId))
             {
                 _kayitDeposu.Ekle(new Kayit(katilimciId, kursId, KayitDurumu.Beklemede));
-                return IslemSonucu.Basari("Kontenjan dolu. Bekleme listesine alındınız.");
+                return IslemSonucu.Basari("Kontenjan dolu. Bekleme listesine alındınız. Yer açılınca ödeme yapacaksınız.");
             }
 
-            _kayitDeposu.Ekle(new Kayit(katilimciId, kursId, KayitDurumu.Kayitli));
-            return IslemSonucu.Basari("Kursa kaydınız yapıldı.");
+            // Yer kesinleştiği için ödeme kayıtla birlikte alınır (gerçek para yok, sadece kayıt tutulur).
+            Kayit yeniKayit = new Kayit(katilimciId, kursId, KayitDurumu.Kayitli);
+            yeniKayit.OdemeAl(kurs.ToplamUcret());
+            _kayitDeposu.Ekle(yeniKayit);
+            return IslemSonucu.Basari($"Kursa kaydınız yapıldı. Ödenen tutar: {TutarYazisi(kurs.ToplamUcret())}.");
         }
 
         public IslemSonucu IptalEt(int kayitId)
@@ -70,12 +69,24 @@ namespace AtolyeKursKayit.BLL
             if (!kayit.IptalEt())
                 return IslemSonucu.Hata("Bu kayıt zaten iptal edilmiş.");
 
+            // Kurs başlamadan iptal edilirse ödenen ücret iade edilir.
+            string iadeMesaji = "";
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kayit.KursId);
+            if (kayit.Odendi)
+            {
+                bool kursBaslamadi = kurs != null && kurs.Tarih.Date.Add(kurs.Baslangic) > DateTime.Now;
+                if (kursBaslamadi && kayit.IadeEt())
+                    iadeMesaji = $" Ödediğiniz {TutarYazisi(kayit.OdenenTutar)} iade edildi.";
+                else
+                    iadeMesaji = " Kurs başladığı için ücret iade edilmedi.";
+            }
+
             _kayitDeposu.Guncelle(kayit);
 
             if (oncekiDurum == KayitDurumu.Kayitli || oncekiDurum == KayitDurumu.OnayBekliyor)
                 SiradakineYerTeklifEt(kayit.KursId);
 
-            return IslemSonucu.Basari("Kaydınız iptal edildi.");
+            return IslemSonucu.Basari("Kaydınız iptal edildi." + iadeMesaji);
         }
 
         public IslemSonucu YerTeklifiniKabulEt(int kayitId)
@@ -87,8 +98,14 @@ namespace AtolyeKursKayit.BLL
             if (!kayit.OnayVer())
                 return IslemSonucu.Hata("Bu kayıt için bekleyen bir yer teklifi yok.");
 
+            // Yer kesinleşti: ödeme şimdi alınır.
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kayit.KursId);
+            string odemeMesaji = "";
+            if (kurs != null && kayit.OdemeAl(kurs.ToplamUcret()))
+                odemeMesaji = $" Ödenen tutar: {TutarYazisi(kurs.ToplamUcret())}.";
+
             _kayitDeposu.Guncelle(kayit);
-            return IslemSonucu.Basari("Katılımınız onaylandı. Kursa kaydınız yapıldı.");
+            return IslemSonucu.Basari("Katılımınız onaylandı. Kursa kaydınız yapıldı." + odemeMesaji);
         }
 
         public IslemSonucu YerTeklifiniReddet(int kayitId)
@@ -105,6 +122,25 @@ namespace AtolyeKursKayit.BLL
             SiradakineYerTeklifEt(kayit.KursId);
 
             return IslemSonucu.Basari("Yer teklifini reddettiniz. Yer, bekleme listesindeki sıradaki kişiye teklif edildi.");
+        }
+
+        // Kursta boş yer var mı? (Kayıtlı + yer teklifi bekleyenler kontenjanı dolduruyor.)
+        public bool BosYerVarMi(int kursId)
+        {
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kursId);
+            if (kurs == null)
+                return false;
+
+            int doluYer = _kayitDeposu.Listele().Count(k =>
+                k.KursId == kursId &&
+                (k.Durum == KayitDurumu.Kayitli || k.Durum == KayitDurumu.OnayBekliyor));
+
+            return doluYer < kurs.Kontenjan;
+        }
+
+        public static string TutarYazisi(decimal tutar)
+        {
+            return tutar.ToString("#,##0.##", new System.Globalization.CultureInfo("tr-TR")) + " TL";
         }
 
         public List<Kayit> KatilimcininKayitlari(int katilimciId)

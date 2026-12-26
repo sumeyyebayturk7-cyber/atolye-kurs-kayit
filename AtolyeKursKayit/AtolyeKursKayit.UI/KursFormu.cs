@@ -29,12 +29,7 @@ namespace AtolyeKursKayit.UI
 
         private void AcilirListeleriDoldur()
         {
-            _salonlar = _servisler.Salon.Listele();
-            cmbSalon.Items.Clear();
-            foreach (Salon s in _salonlar)
-            {
-                cmbSalon.Items.Add(s.Ad);
-            }
+            SalonlariDoldur();
 
             _egitmenler = _servisler.Atolye.Egitmenler();
             cmbEgitmen.Items.Clear();
@@ -44,6 +39,24 @@ namespace AtolyeKursKayit.UI
             }
         }
 
+        // Salon listesinde sadece seçilen kurs türünün 2 salonu görünür.
+        private void SalonlariDoldur()
+        {
+            string tur = cmbKursAdi.SelectedItem?.ToString() ?? "";
+            _salonlar = tur == "" ? new List<Salon>() : _servisler.Salon.TureGoreListele(tur);
+
+            cmbSalon.Items.Clear();
+            foreach (Salon s in _salonlar)
+            {
+                cmbSalon.Items.Add(s.Ad);
+            }
+        }
+
+        private void CmbKursAdi_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            SalonlariDoldur();
+        }
+
         private void ListeyiYenile()
         {
             _kurslar = _servisler.Kurs.Listele();
@@ -51,7 +64,7 @@ namespace AtolyeKursKayit.UI
 
             foreach (Kurs k in _kurslar)
             {
-                string satir = $"{k.Ad} · {k.Tarih:dd.MM.yyyy} · {k.Baslangic:hh\\:mm}-{k.Bitis:hh\\:mm}";
+                string satir = $"{k.Ad} · {k.Tarih:dd.MM.yyyy} · {k.Baslangic:hh\\:mm}-{k.Bitis:hh\\:mm} · saatlik {k.SaatlikUcret} TL";
                 if (!k.Aktif)
                     satir += " (pasif)";
                 lstKurslar.Items.Add(satir);
@@ -71,6 +84,12 @@ namespace AtolyeKursKayit.UI
             if (!int.TryParse(txtKontenjan.Text, out int kontenjan))
             {
                 MessageBox.Show("Kontenjan bir sayı olmalıdır.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+
+            if (!int.TryParse(txtUcret.Text, out int ucret))
+            {
+                MessageBox.Show("Saatlik ücret bir sayı olmalıdır.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return null;
             }
 
@@ -95,6 +114,7 @@ namespace AtolyeKursKayit.UI
             kurs.SalonId = cmbSalon.SelectedIndex >= 0 ? _salonlar[cmbSalon.SelectedIndex].Id : 0;
             kurs.EgitmenId = cmbEgitmen.SelectedIndex >= 0 ? _egitmenler[cmbEgitmen.SelectedIndex].Id : 0;
             kurs.Kontenjan = kontenjan;
+            kurs.SaatlikUcret = ucret;
             return kurs;
         }
 
@@ -122,13 +142,14 @@ namespace AtolyeKursKayit.UI
             if (k == null)
                 return;
 
-            cmbKursAdi.SelectedItem = k.Ad;
+            cmbKursAdi.SelectedItem = k.Ad;   // salon listesi de bu türe göre yenilenir
             mtbTarih.Text = k.Tarih.ToString("ddMMyyyy");
             cmbBaslangic.SelectedItem = k.Baslangic.ToString("hh\\:mm");
             cmbBitis.SelectedItem = k.Bitis.ToString("hh\\:mm");
             cmbSalon.SelectedIndex = _salonlar.FindIndex(s => s.Id == k.SalonId);
             cmbEgitmen.SelectedIndex = _egitmenler.FindIndex(c => c.Id == k.EgitmenId);
             txtKontenjan.Text = k.Kontenjan.ToString();
+            txtUcret.Text = k.SaatlikUcret.ToString();
         }
 
         private void BtnEkle_Click(object? sender, EventArgs e)
@@ -156,7 +177,6 @@ namespace AtolyeKursKayit.UI
 
             guncel.Id = secili!.Id;
             guncel.Aktif = secili.Aktif;
-            guncel.SaatlikUcret = secili.SaatlikUcret;
 
             IslemSonucu sonuc = _servisler.Kurs.Guncelle(guncel);
             SonucuGoster(sonuc);

@@ -34,9 +34,9 @@
             label1 = new Label();
             pnlListe = new Panel();
             lstKayitlar = new ListBox();
-            btnIptal = new Button();
-            btnKatiliyorum = new Button();
-            btnVazgectim = new Button();
+            btnIptal = new DuzDugme();
+            btnKatiliyorum = new DuzDugme();
+            btnVazgectim = new DuzDugme();
             pnlKart.SuspendLayout();
             pnlListe.SuspendLayout();
             SuspendLayout();
@@ -212,8 +212,8 @@
         private Label label1;
         private Panel pnlListe;
         private ListBox lstKayitlar;
-        private Button btnIptal;
-        private Button btnKatiliyorum;
-        private Button btnVazgectim;
+        private DuzDugme btnIptal;
+        private DuzDugme btnKatiliyorum;
+        private DuzDugme btnVazgectim;
     }
 }
