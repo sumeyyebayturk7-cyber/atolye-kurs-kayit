@@ -36,8 +36,8 @@
             cmbKurs = new ComboBox();
             pnlListe = new Panel();
             lstKatilimcilar = new ListBox();
-            btnGeldi = new Button();
-            btnGelmedi = new Button();
+            btnGeldi = new DuzDugme();
+            btnGelmedi = new DuzDugme();
             pnlKart.SuspendLayout();
             pnlKurs.SuspendLayout();
             pnlListe.SuspendLayout();
@@ -220,7 +220,7 @@
         private ComboBox cmbKurs;
         private Panel pnlListe;
         private ListBox lstKatilimcilar;
-        private Button btnGeldi;
-        private Button btnGelmedi;
+        private DuzDugme btnGeldi;
+        private DuzDugme btnGelmedi;
     }
 }

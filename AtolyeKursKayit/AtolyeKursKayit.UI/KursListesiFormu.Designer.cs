@@ -36,8 +36,8 @@
             cmbTur = new ComboBox();
             pnlListe = new Panel();
             lstKurslar = new ListBox();
-            btnKayitOl = new Button();
-            btnKayitlarim = new Button();
+            btnKayitOl = new DuzDugme();
+            btnKayitlarim = new DuzDugme();
             pnlKart.SuspendLayout();
             pnlTur.SuspendLayout();
             pnlListe.SuspendLayout();
@@ -221,7 +221,7 @@
         private ComboBox cmbTur;
         private Panel pnlListe;
         private ListBox lstKurslar;
-        private Button btnKayitOl;
-        private Button btnKayitlarim;
+        private DuzDugme btnKayitOl;
+        private DuzDugme btnKayitlarim;
     }
 }

@@ -38,9 +38,9 @@
             label2 = new Label();
             pnlSalonAdi = new Panel();
             txtSalonAdi = new TextBox();
-            btnEkle = new Button();
-            btnGuncelle = new Button();
-            btnSil = new Button();
+            btnEkle = new DuzDugme();
+            btnGuncelle = new DuzDugme();
+            btnSil = new DuzDugme();
             label3 = new Label();
             pnlSol.SuspendLayout();
             pnlSag.SuspendLayout();
@@ -285,9 +285,9 @@
         private Label label2;
         private Panel pnlSalonAdi;
         private TextBox txtSalonAdi;
-        private Button btnEkle;
-        private Button btnGuncelle;
-        private Button btnSil;
+        private DuzDugme btnEkle;
+        private DuzDugme btnGuncelle;
+        private DuzDugme btnSil;
         private Label label3;
     }
 }

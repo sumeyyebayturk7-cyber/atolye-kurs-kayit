@@ -148,9 +148,10 @@ namespace AtolyeKursKayit.UI
             if (n < 2)
                 return;
 
-            Rectangle alan = new Rectangle(34, 18, Width - 50, Height - 46);
-            int enBuyuk = Math.Max(5, Seri1.Concat(Seri2).DefaultIfEmpty(0).Max());
-            enBuyuk = (int)Math.Ceiling(enBuyuk / 5.0) * 5;
+            Rectangle alan = new Rectangle(34, 22, Width - 56, Height - 52);
+            // Eksenin üst değeri: en az 4 ve 4'ün katı (kılavuz çizgileri 0, yarısı ve tamamı tam sayı olsun).
+            int enBuyuk = Math.Max(4, Seri1.Concat(Seri2).DefaultIfEmpty(0).Max());
+            enBuyuk = (int)Math.Ceiling(enBuyuk / 4.0) * 4;
 
             using var kucukFont = new Font("Segoe UI", 8F);
             using var degerFont = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
@@ -177,7 +178,7 @@ namespace AtolyeKursKayit.UI
             for (int i = 0; i < Etiketler.Count && i < n; i++)
             {
                 float x = alan.Left + alan.Width * i / (float)(n - 1);
-                g.DrawString(Etiketler[i], kucukFont, griFirca, new RectangleF(x - 40, alan.Bottom + 6, 80, 18), ortala);
+                g.DrawString(Etiketler[i], kucukFont, griFirca, new RectangleF(x - 40, alan.Bottom + 10, 80, 18), ortala);
             }
         }
 
@@ -222,8 +223,12 @@ namespace AtolyeKursKayit.UI
                 using var yazi = new SolidBrush(renk);
                 g.FillEllipse(zemin, p.X - 6, p.Y - 6, 12, 12);
                 g.DrawEllipse(nokta, p.X - 6, p.Y - 6, 12, 12);
-                float y = ustte ? p.Y - 20 : p.Y + 8;
-                g.DrawString(degerler[i].ToString(), font, yazi, p.X - 10, y);
+                // 0 değerleri yazılmaz; grafiğin altı kalabalık olmasın.
+                if (degerler[i] == 0)
+                    continue;
+                float y = ustte ? p.Y - 22 : p.Y + 8;
+                var ortala = new StringFormat { Alignment = StringAlignment.Center };
+                g.DrawString(degerler[i].ToString(), font, yazi, new RectangleF(p.X - 20, y, 40, 18), ortala);
             }
         }
     }

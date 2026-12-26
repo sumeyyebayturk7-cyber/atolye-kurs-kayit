@@ -58,10 +58,10 @@
             label6 = new Label();
             pnlEgitmen = new Panel();
             cmbEgitmen = new ComboBox();
-            btnEkle = new Button();
-            btnGuncelle = new Button();
-            btnPasifeAl = new Button();
-            btnSil = new Button();
+            btnEkle = new DuzDugme();
+            btnGuncelle = new DuzDugme();
+            btnPasifeAl = new DuzDugme();
+            btnSil = new DuzDugme();
             pnlKart.SuspendLayout();
             pnlListe.SuspendLayout();
             pnlKursAdi.SuspendLayout();
@@ -600,9 +600,9 @@
         private Label label6;
         private Panel pnlEgitmen;
         private ComboBox cmbEgitmen;
-        private Button btnEkle;
-        private Button btnGuncelle;
-        private Button btnPasifeAl;
-        private Button btnSil;
+        private DuzDugme btnEkle;
+        private DuzDugme btnGuncelle;
+        private DuzDugme btnPasifeAl;
+        private DuzDugme btnSil;
     }
 }
