@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing.Drawing2D;
 
 namespace AtolyeKursKayit.UI
@@ -33,13 +34,19 @@ namespace AtolyeKursKayit.UI
         }
     }
 
+    // Ekranda değişen değerler (Oran, yazılar, seriler) kodla verilir; tasarım ekranı bunları kaydetmez (Hidden).
     // Halka ya da pasta grafiği. Dolu kısım, doldukça maviden bordoya geçen renkle çizilir.
     public class HalkaGrafik : Panel
     {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public double Oran { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string OrtaYazi { get; set; } = "";
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string AltYazi { get; set; } = "";
+        [DefaultValue(false)]
         public bool Pasta { get; set; }          // true: dolu pasta, false: ortası boş halka
+        [DefaultValue(30F)]
         public float OrtaYaziBoyutu { get; set; } = 30F;
 
         public HalkaGrafik()
@@ -118,8 +125,11 @@ namespace AtolyeKursKayit.UI
     // İki çizgili alan grafiği: mavi-mor-bordo geçişli seri ve camgöbeği seri.
     public class AlanGrafik : Panel
     {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<int> Seri1 { get; set; } = new List<int>();
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<int> Seri2 { get; set; } = new List<int>();
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<string> Etiketler { get; set; } = new List<string>();
 
         public AlanGrafik()
