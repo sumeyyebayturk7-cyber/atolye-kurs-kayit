@@ -24,4 +24,84 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 
 - C# / .NET 10.0
 - Windows Forms
-- MySQL
+- MySQL (bağlantı son aşamada eklenecek; şu an veriler bellekte tutuluyor)
+
+## Katmanlı Yapı
+
+| Katman | Proje | Görevi |
+|---|---|---|
+| Varlıklar | `AtolyeKursKayit.Entities` | Kisi, Katilimci, Calisan, Kurs, Salon, Kayit, Kullanici, GirisKaydi, Rol, KayitDurumu, KursTurleri |
+| Veri erişimi | `AtolyeKursKayit.DAL` | `I...Deposu` arayüzleri ve bellek depoları (`Bellek...Deposu`) |
+| İş kuralları | `AtolyeKursKayit.BLL` | Servisler (Kurs, Kayit, Katilimci, Salon, Atolye, Hesap, Istatistik); her işlem `IslemSonucu` döndürür |
+| Arayüz | `AtolyeKursKayit.UI` | Windows Forms ekranları; servislere `Servisler` nesnesi üzerinden ulaşır, DAL'a doğrudan erişmez |
+
+MySQL'e geçildiğinde aynı arayüzleri kullanan MySQL depoları yazılacak ve sadece `Servisler` sınıfındaki depo seçimi değişecek.
+
+UML sınıf diyagramı: `docs/uml/sinif-diyagrami.drawio` (Sayfa-1: kurs ve kayıt sınıfları, Sayfa-2: hesaplar).
+
+## Temel Özellikler
+
+- Katılımcı kaydı; 18 yaşından küçükler kaydedilemez.
+- Kurs ekleme, güncelleme, pasife alma ve silme (kaydı olan kurs silinemez, pasife alınır).
+- Aynı salonda ya da aynı eğitmende saatleri çakışan iki kurs olamaz.
+- Katılımcı saatleri çakışan iki kursa kayıt olamaz.
+- Kontenjan doluysa bekleme listesine alınma; yer açılınca sıradakine yer teklif edilmesi, kabul ya da red.
+- Günlük atölye grupları: kurs, salon, eğitmen, kayıtlı, bekleyen ve boş yer sayıları.
+- Yoklama: kayıtlı katılımcılar için "Geldi / Gelmedi".
+
+## Ek Özellikler
+
+Proje tanımındaki özelliklerin üzerine, ekip kararıyla sonradan eklendi:
+
+- **Hesaplar ve roller:** Katılımcı, Eğitmen, Çalışan, Yönetici. Giriş ad, soyad ve şifreyle yapılır; ekranlar role göre açılır.
+- **Tek yönetici:** Yönetici yalnızca hiç yönetici yokken (ilk açılışta) oluşturulabilir.
+- **Şifre güvenliği:** Şifreler düz yazı olarak saklanmaz; her hesap için rastgele bir tuz üretilir, şifre PBKDF2 (SHA-256, 100.000 tekrar) ile özetlenir ve sadece özet saklanır.
+- **Hesaplar silinmez.** Eğitmen ve çalışan hesaplarını yönetici açar.
+- **Ana sayfa:** role göre değişen sol menü, giriş yapan kişi ve rol rozeti, bilgi kartları, bugünün programı ya da yaklaşan kurslar, eğitmenler, son girişler (sadece yönetici).
+- **Sabit salonlar:** her kurs türü için 2 salon (toplam 12); kurs sadece kendi türünün salonuna konabilir.
+- **Kurs ücreti ve ödeme:** saatlik ücret; ödenecek tutar = süre × saatlik ücret. Yer kesinleşince ödeme alınır, kurs başlamadan iptal edilirse iade edilir. Gerçek para alınmaz, sadece kayıt tutulur.
+- **İstatistik (role göre):**
+  - Yönetici: toplam kâr, haftalık kâr, aktif kullanıcı, iptaller, son 7 gün giriş yapan / eğitime katılan grafiği, doluluk halkası ve pastaları.
+  - Katılımcı: doluluk ve hatırlatıcılar (yer teklifi, bekleme sırası, yaklaşan kurslar).
+  - Eğitmen: bugünkü doluluk ve yoklama durumu.
+  - Çalışan: bugün ve önümüzdeki 7 gün kaç kişi geleceği (isim görmeden, hazırlık için).
+- **Görünüm:** koyu tema; grafikler `Graphics` ile çizildi (`Grafikler.cs`), renklerde 60-30-10 kuralı.
+
+## Kullanım Senaryoları
+
+1. **İlk açılış:** Program ilk kez açıldığında yönetici hesabı oluşturulur. Sonra açılış ekranından giriş yapılır ya da kayıt olunur.
+2. **Kayıt ve kurs seçimi:** Katılımcı ad, soyad, doğum tarihi ve şifreyle hesap açar, giriş yapar, **Kurslar**'dan bir kurs seçer, ödeme onayını görür ve onaylar.
+3. **Bekleme listesi:** Kontenjan doluysa katılımcı bekleme listesine alınır. Bir kayıt iptal edilince sıradakine yer teklif edilir; katılımcı **Kayıtlarım**'dan kabul ederse ödeme o an alınır.
+4. **İptal ve iade:** Katılımcı kurs başlamadan kaydını iptal ederse ücreti iade edilir ve yer bekleme listesindeki kişiye teklif edilir.
+5. **Kurs yönetimi ve yoklama:** Eğitmen kurs ekler (tür, tarih, saat, salon, eğitmen, kontenjan, saatlik ücret), atölye gruplarını görür ve yoklama alır.
+6. **Yönetim ve hazırlık:** Yönetici **Kullanıcılar**'dan eğitmen ve çalışan hesabı açar, **İstatistik**'te kârı ve doluluğu izler. Çalışan, gelecek kişi sayısına göre hazırlık yapar.
+
+## Kapsam Dışı
+
+- Gerçek ödeme (kart, banka) yoktur; ödeme sadece kayıt olarak tutulur.
+- E-posta, SMS ya da anlık bildirim gönderilmez; hatırlatıcılar uygulama içinde görünür.
+- Şifre sıfırlama ve hesap silme yoktur.
+- Tek atölye için tasarlanmıştır; birden çok şube yoktur.
+
+## Çalıştırma
+
+1. `AtolyeKursKayit/AtolyeKursKayit.slnx` dosyasını Visual Studio ile açın.
+2. Başlangıç projesi `AtolyeKursKayit.UI` olmalı.
+3. **Derle → Çözümü Yeniden Derle**, sonra çalıştırın.
+4. İlk açılışta yönetici hesabını oluşturun.
+
+Not: Şu an veriler bellekte tutulduğu için program kapanınca hesaplar ve kayıtlar silinir; yönetici ekranı her açılışta çıkar. Denemeyi kolaylaştırmak için 3 örnek kurs hazır gelir; 4 eğitmen ve 2 çalışan kalıcıdır (isimler uydurmadır). MySQL bağlantısıyla veriler kalıcı olacak.
+
+## Katkı Özeti
+
+| Kişi | Katkılar |
+|---|---|
+| Şeyma Ural | Katılımcı ekranları (katılımcı girişi, kurs listesi, kayıtlarım) ve temaları; ek özellik PR'larının incelenip onaylanması ve birleştirilmesi; ek özellik issue'larının açılması |
+| Sümeyye Baytürk | Depo ve proje panosunun kurulumu; çalışan ekranları (salonlar, kurslar, atölye grupları, yoklama) ve açılış/menü temaları; tema görsellerinin projeye eklenmesi |
+| Birlikte | Proje kapsamı, ekran tasarımları ve ek özelliklerle ilgili kararlar; denemeler |
+
+## Kaynaklar ve Yapay Zekâ Kullanımı
+
+- Ders slaytları ve dersin MySQL bağlantı rehberi.
+- Microsoft .NET ve Windows Forms belgeleri.
+- **Yapay zekâ:** Bu projede Anthropic'in **Claude** yapay zekâ asistanından yardım alınmıştır. Claude; kodun önemli bir bölümünü yazmış, ekran tasarımlarını ve tema görsellerini hazırlamış, GitHub iş akışını adım adım anlatmıştır. Ek özelliklerin kodu Claude tarafından doğrudan depoya gönderilmiştir; bu commit'ler GitHub geçmişinde **"Claude (yapay zekâ)"** adıyla, PR'lar "with Claude" ibaresiyle görünür. Özelliklerle ilgili kararlar, programın denenmesi ve PR'ların onaylanması ekip üyeleri tarafından yapılmıştır.
