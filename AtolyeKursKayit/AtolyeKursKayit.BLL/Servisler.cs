@@ -9,6 +9,7 @@ namespace AtolyeKursKayit.BLL
         public KatilimciServisi Katilimci { get; }
         public KayitServisi Kayit { get; }
         public AtolyeServisi Atolye { get; }
+        public HesapServisi Hesap { get; }
 
         public Servisler()
         {
@@ -17,12 +18,15 @@ namespace AtolyeKursKayit.BLL
             IKursDeposu kursDeposu = new BellekKursDeposu();
             IKayitDeposu kayitDeposu = new BellekKayitDeposu();
             ICalisanDeposu calisanDeposu = new BellekCalisanDeposu();
+            IKullaniciDeposu kullaniciDeposu = new BellekKullaniciDeposu();
+            IGirisKaydiDeposu girisKaydiDeposu = new BellekGirisKaydiDeposu();
 
             Salon = new SalonServisi(salonDeposu, kursDeposu);
             Kurs = new KursServisi(kursDeposu, kayitDeposu);
             Katilimci = new KatilimciServisi(katilimciDeposu);
             Kayit = new KayitServisi(kayitDeposu, kursDeposu, katilimciDeposu);
             Atolye = new AtolyeServisi(kursDeposu, kayitDeposu, salonDeposu, calisanDeposu, katilimciDeposu);
+            Hesap = new HesapServisi(kullaniciDeposu, girisKaydiDeposu, calisanDeposu, Katilimci);
         }
     }
 }

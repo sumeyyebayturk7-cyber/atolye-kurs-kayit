@@ -10,6 +10,9 @@ namespace AtolyeKursKayit.Entities
         public KayitDurumu Durum { get; private set; }
         public DateTime KayitZamani { get; private set; }
         public bool Katildi { get; set; }
+        public bool Odendi { get; private set; }
+        public decimal OdenenTutar { get; private set; }
+        public bool IadeEdildi { get; private set; }
 
         public Kayit(int katilimciId, int kursId, KayitDurumu baslangicDurumu)
         {
@@ -34,6 +37,25 @@ namespace AtolyeKursKayit.Entities
                 return false;
 
             Durum = KayitDurumu.Kayitli;
+            return true;
+        }
+
+        public bool OdemeAl(decimal tutar)
+        {
+            if (Durum != KayitDurumu.Kayitli || Odendi || tutar <= 0)
+                return false;
+
+            Odendi = true;
+            OdenenTutar = tutar;
+            return true;
+        }
+
+        public bool IadeEt()
+        {
+            if (!Odendi || IadeEdildi)
+                return false;
+
+            IadeEdildi = true;
             return true;
         }
 

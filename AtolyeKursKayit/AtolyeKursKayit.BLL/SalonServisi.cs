@@ -31,6 +31,13 @@ namespace AtolyeKursKayit.BLL
             return _salonDeposu.Listele();
         }
 
+        public List<Salon> TureGoreListele(string kursTuru)
+        {
+            return _salonDeposu.Listele()
+                .Where(s => s.KursTuru == kursTuru)
+                .ToList();
+        }
+
         public IslemSonucu Guncelle(Salon salon)
         {
             if (string.IsNullOrWhiteSpace(salon.Ad))
