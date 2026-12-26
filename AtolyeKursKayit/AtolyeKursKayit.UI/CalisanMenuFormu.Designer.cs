@@ -31,10 +31,10 @@
             lblBaslik = new Label();
             lblAlt = new Label();
             pnlKart = new Panel();
-            btnSalonlar = new Button();
-            btnKurslar = new Button();
-            btnGruplar = new Button();
-            btnYoklama = new Button();
+            btnSalonlar = new DuzDugme();
+            btnKurslar = new DuzDugme();
+            btnGruplar = new DuzDugme();
+            btnYoklama = new DuzDugme();
             pnlKart.SuspendLayout();
             SuspendLayout();
             // 
@@ -71,9 +71,9 @@
             pnlKart.Controls.Add(btnKurslar);
             pnlKart.Controls.Add(btnGruplar);
             pnlKart.Controls.Add(btnYoklama);
-            pnlKart.Location = new Point(60, 180);
+            pnlKart.Location = new Point(100, 190);
             pnlKart.Name = "pnlKart";
-            pnlKart.Size = new Size(780, 320);
+            pnlKart.Size = new Size(700, 250);
             pnlKart.TabIndex = 2;
             // 
             // btnSalonlar
@@ -86,11 +86,11 @@
             btnSalonlar.FlatAppearance.MouseDownBackColor = Color.Transparent;
             btnSalonlar.FlatAppearance.MouseOverBackColor = Color.Transparent;
             btnSalonlar.FlatStyle = FlatStyle.Flat;
-            btnSalonlar.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
+            btnSalonlar.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnSalonlar.ForeColor = Color.FromArgb(245, 247, 255);
-            btnSalonlar.Location = new Point(40, 40);
+            btnSalonlar.Location = new Point(40, 35);
             btnSalonlar.Name = "btnSalonlar";
-            btnSalonlar.Size = new Size(340, 120);
+            btnSalonlar.Size = new Size(300, 80);
             btnSalonlar.TabIndex = 0;
             btnSalonlar.Text = "Salonlar";
             btnSalonlar.UseVisualStyleBackColor = false;
@@ -108,11 +108,11 @@
             btnKurslar.FlatAppearance.MouseDownBackColor = Color.Transparent;
             btnKurslar.FlatAppearance.MouseOverBackColor = Color.Transparent;
             btnKurslar.FlatStyle = FlatStyle.Flat;
-            btnKurslar.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
+            btnKurslar.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnKurslar.ForeColor = Color.FromArgb(245, 247, 255);
-            btnKurslar.Location = new Point(400, 40);
+            btnKurslar.Location = new Point(360, 35);
             btnKurslar.Name = "btnKurslar";
-            btnKurslar.Size = new Size(340, 120);
+            btnKurslar.Size = new Size(300, 80);
             btnKurslar.TabIndex = 1;
             btnKurslar.Text = "Kurslar";
             btnKurslar.UseVisualStyleBackColor = false;
@@ -130,11 +130,11 @@
             btnGruplar.FlatAppearance.MouseDownBackColor = Color.Transparent;
             btnGruplar.FlatAppearance.MouseOverBackColor = Color.Transparent;
             btnGruplar.FlatStyle = FlatStyle.Flat;
-            btnGruplar.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
+            btnGruplar.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnGruplar.ForeColor = Color.FromArgb(245, 247, 255);
-            btnGruplar.Location = new Point(40, 170);
+            btnGruplar.Location = new Point(40, 135);
             btnGruplar.Name = "btnGruplar";
-            btnGruplar.Size = new Size(340, 120);
+            btnGruplar.Size = new Size(300, 80);
             btnGruplar.TabIndex = 2;
             btnGruplar.Text = "Atölye Grupları";
             btnGruplar.UseVisualStyleBackColor = false;
@@ -152,11 +152,11 @@
             btnYoklama.FlatAppearance.MouseDownBackColor = Color.Transparent;
             btnYoklama.FlatAppearance.MouseOverBackColor = Color.Transparent;
             btnYoklama.FlatStyle = FlatStyle.Flat;
-            btnYoklama.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
+            btnYoklama.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnYoklama.ForeColor = Color.FromArgb(245, 247, 255);
-            btnYoklama.Location = new Point(400, 170);
+            btnYoklama.Location = new Point(360, 135);
             btnYoklama.Name = "btnYoklama";
-            btnYoklama.Size = new Size(340, 120);
+            btnYoklama.Size = new Size(300, 80);
             btnYoklama.TabIndex = 3;
             btnYoklama.Text = "Yoklama";
             btnYoklama.UseVisualStyleBackColor = false;
@@ -191,9 +191,9 @@
         private Label lblBaslik;
         private Label lblAlt;
         private Panel pnlKart;
-        private Button btnSalonlar;
-        private Button btnKurslar;
-        private Button btnGruplar;
-        private Button btnYoklama;
+        private DuzDugme btnSalonlar;
+        private DuzDugme btnKurslar;
+        private DuzDugme btnGruplar;
+        private DuzDugme btnYoklama;
     }
 }
