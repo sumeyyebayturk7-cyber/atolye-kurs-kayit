@@ -55,7 +55,7 @@ namespace AtolyeKursKayit.BLL
             if (!kontrol.Basarili)
                 return kontrol;
 
-            Katilimci katilimci = new Katilimci { Ad = ad, Soyad = soyad, DogumTarihi = dogumTarihi };
+            Katilimci katilimci = new Katilimci { Ad = BasHarfleriBuyut(ad), Soyad = BasHarfleriBuyut(soyad), DogumTarihi = dogumTarihi };
             IslemSonucu kayitSonucu = _katilimciServisi.Kaydet(katilimci);
             if (!kayitSonucu.Basarili)
                 return kayitSonucu;
@@ -74,7 +74,7 @@ namespace AtolyeKursKayit.BLL
             if (!KursTurleri.Hepsi.Contains(brans))
                 return IslemSonucu.Hata("Lütfen eğitmenin branşını seçin.");
 
-            Calisan egitmen = new Calisan { Ad = ad.Trim(), Soyad = soyad.Trim(), Gorev = "Eğitmen", Brans = brans };
+            Calisan egitmen = new Calisan { Ad = BasHarfleriBuyut(ad), Soyad = BasHarfleriBuyut(soyad), Gorev = "Eğitmen", Brans = brans };
             _calisanDeposu.Ekle(egitmen);
 
             HesapOlustur(ad, soyad, sifre, Rol.Egitmen, egitmen.Id);
@@ -201,13 +201,25 @@ namespace AtolyeKursKayit.BLL
             return string.Compare(a.Trim(), b.Trim(), Turkce, CompareOptions.IgnoreCase) == 0;
         }
 
+        // "şeyma ural" -> "Şeyma Ural": her kelimenin ilk harfi büyük, diğerleri küçük (Türkçe kurallarıyla).
+        public static string BasHarfleriBuyut(string metin)
+        {
+            string[] kelimeler = metin.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < kelimeler.Length; i++)
+            {
+                string k = kelimeler[i];
+                kelimeler[i] = k.Substring(0, 1).ToUpper(Turkce) + k.Substring(1).ToLower(Turkce);
+            }
+            return string.Join(" ", kelimeler);
+        }
+
         private void HesapOlustur(string ad, string soyad, string sifre, Rol rol, int kisiId)
         {
             string tuz = SifreYardimcisi.TuzUret();
             _kullaniciDeposu.Ekle(new Kullanici
             {
-                Ad = ad.Trim(),
-                Soyad = soyad.Trim(),
+                Ad = BasHarfleriBuyut(ad),
+                Soyad = BasHarfleriBuyut(soyad),
                 Tuz = tuz,
                 SifreOzeti = SifreYardimcisi.OzetCikar(sifre, tuz),
                 Rol = rol,

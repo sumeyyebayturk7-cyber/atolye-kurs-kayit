@@ -54,7 +54,7 @@ namespace AtolyeKursKayit.UI
             };
             btnIstatistik.Visible = istatistikHazir;
 
-            int y = 60;
+            int y = 66;
             foreach (var grup in gruplar)
             {
                 grup.baslik.Visible = grup.gorunur;
@@ -65,13 +65,13 @@ namespace AtolyeKursKayit.UI
                     continue;
 
                 grup.baslik.Top = y;
-                y += 22;
+                y += 24;
                 foreach (Button dugme in grup.dugmeler)
                 {
                     dugme.Top = y;
-                    y += 36;
+                    y += 40;
                 }
-                y += 6;
+                y += 8;
             }
 
             btnAnaSayfa.BackgroundImage = Properties.Resources.menu_secili;
@@ -208,11 +208,11 @@ namespace AtolyeKursKayit.UI
             if (goster)
                 lblUyari.Text = $"(!)  {kursAdi} kursunda yer açıldı. Kayıtlarım'dan cevap verin.";
 
-            int kayma = goster ? 0 : -48;
-            pnlProgram.Top = 244 + kayma;
-            pnlEgitmenler.Top = 244 + kayma;
-            pnlAlt.Top = 478 + kayma;
-            pnlNasil.Top = 478 + kayma;
+            int kayma = goster ? 0 : -56;
+            pnlProgram.Top = 256 + kayma;
+            pnlEgitmenler.Top = 256 + kayma;
+            pnlAlt.Top = 528 + kayma;
+            pnlNasil.Top = 528 + kayma;
         }
 
         // Bugün kurs varsa bugünün programı, yoksa en yakın 3 kurs gösterilir.
@@ -342,7 +342,7 @@ namespace AtolyeKursKayit.UI
                     continue;
 
                 var s = satirlar[i];
-                metin.Left = s.avatar != null ? 58 : 18;
+                metin.Left = s.avatar != null ? 62 : 20;
                 metin.Text = s.metin;
                 sag.Text = s.sag;
                 if (s.avatar != null)
