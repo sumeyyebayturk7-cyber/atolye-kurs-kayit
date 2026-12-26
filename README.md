@@ -94,11 +94,13 @@ Not: Şu an veriler bellekte tutulduğu için program kapanınca hesaplar ve kay
 
 ## Katkı Özeti
 
+İş, iki üye arasında yaklaşık eşit bölüşülmüştür.
+
 | Kişi | Katkılar |
 |---|---|
-| Şeyma Ural | Katılımcı ekranları (katılımcı girişi, kurs listesi, kayıtlarım) ve temaları; ek özellik PR'larının incelenip onaylanması ve birleştirilmesi; ek özellik issue'larının açılması |
-| Sümeyye Baytürk | Depo ve proje panosunun kurulumu; çalışan ekranları (salonlar, kurslar, atölye grupları, yoklama) ve açılış/menü temaları; tema görsellerinin projeye eklenmesi |
-| Birlikte | Proje kapsamı, ekran tasarımları ve ek özelliklerle ilgili kararlar; denemeler |
+| Şeyma Ural | Katılımcı tarafı ekranları (katılımcı girişi, kurs listesi, kayıtlarım): yapay zekâ desteğiyle kodlama, projeye ekleme, deneme ve temalarının uygulanması. Ek özellikler için issue'ların açılması; PR'ların incelenmesi, onaylanması ve birleştirilmesi. |
+| Sümeyye Baytürk | Çalışan tarafı ekranları (salonlar, kurslar, atölye grupları, yoklama): yapay zekâ desteğiyle kodlama, projeye ekleme, deneme ve temalarının uygulanması. Depo ve proje panosunun kurulumu, tema görsellerinin eklenmesi, ek özellik PR'larının açılması. |
+| Birlikte | Proje kapsamı ve ek özelliklerin (giriş sistemi, roller, ödeme, istatistik, çalışan rolü) kararları, ekran tasarımlarının seçilmesi, programın denenmesi, UML ve belgelerin kontrolü. Her biri işin yaklaşık yarısını üstlenmiştir. |
 
 ## Kaynaklar ve Yapay Zekâ Kullanımı
 
