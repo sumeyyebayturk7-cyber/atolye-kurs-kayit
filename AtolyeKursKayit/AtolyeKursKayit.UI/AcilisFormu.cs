@@ -48,7 +48,7 @@ namespace AtolyeKursKayit.UI
             }
 
             if (sonuc == DialogResult.OK && pencere.GirisYapan != null)
-                RoleGorePencereAc(pencere.GirisYapan);
+                AnaSayfayiAc(pencere.GirisYapan, pencere.OncekiGiris);
         }
 
         private void KayitEkraniniAc()
@@ -61,27 +61,14 @@ namespace AtolyeKursKayit.UI
                 GirisEkraniniAc();
         }
 
-        // Geçici düzen: ana sayfa gelene kadar katılımcı Kurs Listesi'ni,
-        // eğitmen ve yönetici Çalışan Menüsü'nü görür. Pencere kapanınca çıkış yapılmış olur.
-        private void RoleGorePencereAc(Kullanici kullanici)
+        // Giriş yapan herkes ana sayfaya gelir; ana sayfa menüsü role göre değişir.
+        // Ana sayfa kapanınca (Çıkış yap) açılış ekranına dönülür.
+        private void AnaSayfayiAc(Kullanici kullanici, DateTime? oncekiGiris)
         {
-            if (kullanici.Rol == Rol.Katilimci)
-            {
-                Katilimci? katilimci = _servisler.Katilimci.Listele().FirstOrDefault(k => k.Id == kullanici.KisiId);
-                if (katilimci == null)
-                {
-                    MessageBox.Show("Katılımcı bilgileri bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                using var kursListesi = new KursListesiFormu(_servisler, katilimci);
-                kursListesi.ShowDialog(this);
-            }
-            else
-            {
-                using var menu = new CalisanMenuFormu(_servisler);
-                menu.ShowDialog(this);
-            }
+            Hide();
+            using (var anaSayfa = new AnaSayfaFormu(_servisler, kullanici, oncekiGiris))
+                anaSayfa.ShowDialog();
+            Show();
         }
 
         private void Dugme_MouseEnter(object? sender, EventArgs e)

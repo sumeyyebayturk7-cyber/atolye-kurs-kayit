@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -110,6 +110,62 @@ namespace AtolyeKursKayit.BLL
         public int ToplamAktifKullanici()
         {
             return _kullaniciDeposu.Listele().Count;
+        }
+
+        // Hesabı olmayan eğitmenler (örneğin kalıcı 4 eğitmen, yönetici şifre belirleyene kadar).
+        public List<Calisan> HesabiOlmayanEgitmenler()
+        {
+            List<int> hesabiOlanlar = _kullaniciDeposu.Listele()
+                .Where(k => k.Rol == Rol.Egitmen)
+                .Select(k => k.KisiId)
+                .ToList();
+
+            return _calisanDeposu.Listele()
+                .Where(c => c.Gorev == "Eğitmen" && !hesabiOlanlar.Contains(c.Id))
+                .ToList();
+        }
+
+        // Yönetici, hesabı olmayan bir eğitmene şifre belirleyerek hesap açar.
+        public IslemSonucu EgitmenHesabiAc(int calisanId, string sifre)
+        {
+            Calisan? egitmen = HesabiOlmayanEgitmenler().FirstOrDefault(c => c.Id == calisanId);
+            if (egitmen == null)
+                return IslemSonucu.Hata("Lütfen hesabı olmayan bir eğitmen seçin.");
+
+            IslemSonucu kontrol = OrtakKontrol(egitmen.Ad, egitmen.Soyad, sifre);
+            if (!kontrol.Basarili)
+                return kontrol;
+
+            HesapOlustur(egitmen.Ad, egitmen.Soyad, sifre, Rol.Egitmen, egitmen.Id);
+            return IslemSonucu.Basari($"{egitmen.Ad} {egitmen.Soyad} için hesap açıldı.");
+        }
+
+        public List<GirisSatiri> SonGirisler(int adet)
+        {
+            List<Kullanici> kullanicilar = _kullaniciDeposu.Listele();
+
+            return _girisKaydiDeposu.Listele()
+                .OrderByDescending(g => g.Zaman)
+                .Take(adet)
+                .Select(g =>
+                {
+                    Kullanici? k = kullanicilar.FirstOrDefault(x => x.Id == g.KullaniciId);
+                    return new GirisSatiri
+                    {
+                        AdSoyad = k?.AdSoyad() ?? "-",
+                        BasHarfler = k == null ? "?" : AtolyeServisi.BasHarfler(k.Ad, k.Soyad),
+                        Rol = k?.Rol ?? Rol.Katilimci,
+                        Zaman = g.Zaman
+                    };
+                })
+                .ToList();
+        }
+
+        public static string RolYazisi(Rol rol)
+        {
+            if (rol == Rol.Yonetici) return "Yönetici";
+            if (rol == Rol.Egitmen) return "Eğitmen";
+            return "Katılımcı";
         }
 
         public List<GirisKaydi> GirisKayitlari()

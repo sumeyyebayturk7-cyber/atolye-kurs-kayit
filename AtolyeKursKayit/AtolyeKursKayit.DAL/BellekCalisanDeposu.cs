@@ -7,7 +7,7 @@ namespace AtolyeKursKayit.DAL
     {
         private static readonly List<Calisan> _calisanlar = new List<Calisan>
         {
-            // Örnek veri (uydurma isimler). MySQL'e geçince kaldırılacak.
+            // Kalıcı eğitmenler (Elif, Murat, Ayşe, Can) ve bir çalışan. İsimler uydurmadır.
             new Calisan { Id = 1, Ad = "Elif", Soyad = "Demir", Gorev = "Eğitmen", Brans = "Seramik Atölyesi" },
             new Calisan { Id = 2, Ad = "Murat", Soyad = "Kaya", Gorev = "Eğitmen", Brans = "Suluboya Resim" },
             new Calisan { Id = 3, Ad = "Zeynep", Soyad = "Arslan", Gorev = "Çalışan" },
