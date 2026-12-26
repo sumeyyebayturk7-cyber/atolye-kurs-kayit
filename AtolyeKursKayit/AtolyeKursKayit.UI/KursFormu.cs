@@ -156,6 +156,7 @@ namespace AtolyeKursKayit.UI
 
             guncel.Id = secili!.Id;
             guncel.Aktif = secili.Aktif;
+            guncel.SaatlikUcret = secili.SaatlikUcret;
 
             IslemSonucu sonuc = _servisler.Kurs.Guncelle(guncel);
             SonucuGoster(sonuc);

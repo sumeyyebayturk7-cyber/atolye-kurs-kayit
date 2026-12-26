@@ -5,6 +5,7 @@ namespace AtolyeKursKayit.DAL
 {
     public interface ICalisanDeposu
     {
+        void Ekle(Calisan calisan);
         List<Calisan> Listele();
     }
 }

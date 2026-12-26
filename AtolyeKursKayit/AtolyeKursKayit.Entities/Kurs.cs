@@ -13,6 +13,17 @@ namespace AtolyeKursKayit.Entities
         public int EgitmenId { get; set; }
         public int Kontenjan { get; set; }
         public bool Aktif { get; set; } = true;
+        public int SaatlikUcret { get; set; }
+
+        public double SureSaat()
+        {
+            return (Bitis - Baslangic).TotalHours;
+        }
+
+        public decimal ToplamUcret()
+        {
+            return Math.Round((decimal)SureSaat() * SaatlikUcret, 2);
+        }
 
         public bool CakisiyorMu(Kurs diger)
         {
