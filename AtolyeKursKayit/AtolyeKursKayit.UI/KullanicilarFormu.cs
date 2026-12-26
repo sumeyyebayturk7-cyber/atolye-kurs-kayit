@@ -7,7 +7,7 @@ namespace AtolyeKursKayit.UI
     public partial class KullanicilarFormu : Form
     {
         private readonly Servisler _servisler;
-        private List<Calisan> _hesapsizEgitmenler = new List<Calisan>();
+        private List<Calisan> _hesapsizPersonel = new List<Calisan>();
 
         public KullanicilarFormu(Servisler servisler)
         {
@@ -27,13 +27,13 @@ namespace AtolyeKursKayit.UI
                 lstKullanicilar.Items.Add($"{k.AdSoyad()} · {HesapServisi.RolYazisi(k.Rol)} · {sonGiris}");
             }
 
-            _hesapsizEgitmenler = _servisler.Hesap.HesabiOlmayanEgitmenler();
-            foreach (Calisan c in _hesapsizEgitmenler)
-                lstKullanicilar.Items.Add($"{c.Ad} {c.Soyad} · Eğitmen · hesap yok");
+            _hesapsizPersonel = _servisler.Hesap.HesabiOlmayanPersonel();
+            foreach (Calisan c in _hesapsizPersonel)
+                lstKullanicilar.Items.Add($"{c.Ad} {c.Soyad} · {c.Gorev} · hesap yok");
 
             cmbHesapsiz.Items.Clear();
-            foreach (Calisan c in _hesapsizEgitmenler)
-                cmbHesapsiz.Items.Add($"{c.Ad} {c.Soyad} ({c.Brans})");
+            foreach (Calisan c in _hesapsizPersonel)
+                cmbHesapsiz.Items.Add(c.Gorev == "Eğitmen" ? $"{c.Ad} {c.Soyad} (Eğitmen, {c.Brans})" : $"{c.Ad} {c.Soyad} ({c.Gorev})");
             if (cmbHesapsiz.Items.Count > 0)
                 cmbHesapsiz.SelectedIndex = 0;
         }
@@ -50,12 +50,12 @@ namespace AtolyeKursKayit.UI
         {
             if (cmbHesapsiz.SelectedIndex < 0)
             {
-                MessageBox.Show("Hesabı olmayan eğitmen kalmadı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Hesabı olmayan eğitmen ya da çalışan kalmadı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            Calisan secilen = _hesapsizEgitmenler[cmbHesapsiz.SelectedIndex];
-            IslemSonucu sonuc = _servisler.Hesap.EgitmenHesabiAc(secilen.Id, txtEgitmenSifre.Text);
+            Calisan secilen = _hesapsizPersonel[cmbHesapsiz.SelectedIndex];
+            IslemSonucu sonuc = _servisler.Hesap.PersonelHesabiAc(secilen.Id, txtEgitmenSifre.Text);
             SonucuGoster(sonuc);
 
             if (sonuc.Basarili)

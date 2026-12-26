@@ -112,32 +112,34 @@ namespace AtolyeKursKayit.BLL
             return _kullaniciDeposu.Listele().Count;
         }
 
-        // Hesabı olmayan eğitmenler (örneğin kalıcı 4 eğitmen, yönetici şifre belirleyene kadar).
-        public List<Calisan> HesabiOlmayanEgitmenler()
+        // Hesabı olmayan personel: eğitmenler ve çalışanlar (yönetici şifre belirleyene kadar).
+        public List<Calisan> HesabiOlmayanPersonel()
         {
             List<int> hesabiOlanlar = _kullaniciDeposu.Listele()
-                .Where(k => k.Rol == Rol.Egitmen)
+                .Where(k => k.Rol == Rol.Egitmen || k.Rol == Rol.Calisan)
                 .Select(k => k.KisiId)
                 .ToList();
 
             return _calisanDeposu.Listele()
-                .Where(c => c.Gorev == "Eğitmen" && !hesabiOlanlar.Contains(c.Id))
+                .Where(c => !hesabiOlanlar.Contains(c.Id))
                 .ToList();
         }
 
-        // Yönetici, hesabı olmayan bir eğitmene şifre belirleyerek hesap açar.
-        public IslemSonucu EgitmenHesabiAc(int calisanId, string sifre)
+        // Yönetici, hesabı olmayan bir eğitmene ya da çalışana şifre belirleyerek hesap açar.
+        // Rol, kişinin görevine göre verilir: "Eğitmen" -> Eğitmen, diğerleri -> Çalışan.
+        public IslemSonucu PersonelHesabiAc(int calisanId, string sifre)
         {
-            Calisan? egitmen = HesabiOlmayanEgitmenler().FirstOrDefault(c => c.Id == calisanId);
-            if (egitmen == null)
-                return IslemSonucu.Hata("Lütfen hesabı olmayan bir eğitmen seçin.");
+            Calisan? kisi = HesabiOlmayanPersonel().FirstOrDefault(c => c.Id == calisanId);
+            if (kisi == null)
+                return IslemSonucu.Hata("Lütfen hesabı olmayan bir kişi seçin.");
 
-            IslemSonucu kontrol = OrtakKontrol(egitmen.Ad, egitmen.Soyad, sifre);
+            IslemSonucu kontrol = OrtakKontrol(kisi.Ad, kisi.Soyad, sifre);
             if (!kontrol.Basarili)
                 return kontrol;
 
-            HesapOlustur(egitmen.Ad, egitmen.Soyad, sifre, Rol.Egitmen, egitmen.Id);
-            return IslemSonucu.Basari($"{egitmen.Ad} {egitmen.Soyad} için hesap açıldı.");
+            Rol rol = kisi.Gorev == "Eğitmen" ? Rol.Egitmen : Rol.Calisan;
+            HesapOlustur(kisi.Ad, kisi.Soyad, sifre, rol, kisi.Id);
+            return IslemSonucu.Basari($"{kisi.Ad} {kisi.Soyad} için {RolYazisi(rol).ToLower(Turkce)} hesabı açıldı.");
         }
 
         public List<GirisSatiri> SonGirisler(int adet)
@@ -165,6 +167,7 @@ namespace AtolyeKursKayit.BLL
         {
             if (rol == Rol.Yonetici) return "Yönetici";
             if (rol == Rol.Egitmen) return "Eğitmen";
+            if (rol == Rol.Calisan) return "Çalışan";
             return "Katılımcı";
         }
 
