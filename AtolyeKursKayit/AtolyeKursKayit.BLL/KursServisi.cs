@@ -10,11 +10,13 @@ namespace AtolyeKursKayit.BLL
     {
         private readonly IKursDeposu _kursDeposu;
         private readonly IKayitDeposu _kayitDeposu;
+        private readonly ISalonDeposu _salonDeposu;
 
-        public KursServisi(IKursDeposu kursDeposu, IKayitDeposu kayitDeposu)
+        public KursServisi(IKursDeposu kursDeposu, IKayitDeposu kayitDeposu, ISalonDeposu salonDeposu)
         {
             _kursDeposu = kursDeposu;
             _kayitDeposu = kayitDeposu;
+            _salonDeposu = salonDeposu;
         }
 
         public IslemSonucu Ekle(Kurs kurs)
@@ -92,6 +94,11 @@ namespace AtolyeKursKayit.BLL
             if (kurs.SalonId <= 0)
                 return IslemSonucu.Hata("Salon seçilmelidir.");
 
+            // Her kurs türünün kendi 2 salonu vardır; kurs başka türün salonuna konamaz.
+            Salon? salon = _salonDeposu.Listele().FirstOrDefault(s => s.Id == kurs.SalonId);
+            if (salon != null && !string.IsNullOrEmpty(salon.KursTuru) && salon.KursTuru != kurs.Ad.Trim())
+                return IslemSonucu.Hata($"\"{salon.Ad}\" sadece {salon.KursTuru} kursları içindir.");
+
             if (kurs.EgitmenId <= 0)
                 return IslemSonucu.Hata("Eğitmen seçilmelidir.");
 
@@ -100,6 +107,9 @@ namespace AtolyeKursKayit.BLL
 
             if (kurs.Kontenjan <= 0)
                 return IslemSonucu.Hata("Kontenjan 0'dan büyük olmalıdır.");
+
+            if (kurs.SaatlikUcret <= 0)
+                return IslemSonucu.Hata("Saatlik ücret 0'dan büyük olmalıdır.");
 
             if (kurs.Aktif)
             {

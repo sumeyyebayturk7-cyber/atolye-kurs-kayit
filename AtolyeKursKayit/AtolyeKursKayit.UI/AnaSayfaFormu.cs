@@ -42,8 +42,7 @@ namespace AtolyeKursKayit.UI
             bool egitmenVeyaYonetici = _kullanici.Rol != Rol.Katilimci;
             bool yonetici = _kullanici.Rol == Rol.Yonetici;
 
-            // İstatistik ekranı 5. bölümde eklenecek; o zamana kadar menüde görünmez.
-            bool istatistikHazir = false;
+            bool istatistikHazir = true;
 
             var gruplar = new List<(Label baslik, Button[] dugmeler, bool gorunur)>
             {
@@ -97,6 +96,7 @@ namespace AtolyeKursKayit.UI
             else if (sender == btnGruplar) pencere = new AtolyeGruplariFormu(_servisler);
             else if (sender == btnYoklama) pencere = new YoklamaFormu(_servisler);
             else if (sender == btnKullanicilar) pencere = new KullanicilarFormu(_servisler);
+            else if (sender == btnIstatistik) pencere = new IstatistikFormu(_servisler, _kullanici);
 
             if (pencere == null)
                 return;

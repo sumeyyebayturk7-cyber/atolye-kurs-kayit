@@ -55,7 +55,9 @@ namespace AtolyeKursKayit.UI
                     ? "(kurs bulunamadı)"
                     : $"{kurs.Ad} · {kurs.Tarih:dd.MM.yyyy} · {kurs.Baslangic:hh\\:mm}-{kurs.Bitis:hh\\:mm}";
 
-                lstKayitlar.Items.Add($"{DurumYazisi(k.Durum)} · {kursYazisi}");
+                string odeme = k.IadeEdildi ? $" · {KayitServisi.TutarYazisi(k.OdenenTutar)} iade edildi"
+                    : k.Odendi ? $" · {KayitServisi.TutarYazisi(k.OdenenTutar)} ödendi" : "";
+                lstKayitlar.Items.Add($"{DurumYazisi(k.Durum)} · {kursYazisi}{odeme}");
             }
         }
 
@@ -97,6 +99,15 @@ namespace AtolyeKursKayit.UI
             Kayit? kayit = SeciliKayit();
             if (kayit == null)
                 return;
+
+            // Yer kesinleşince ödeme alınır: önce tutar gösterilip onay istenir.
+            Kurs? kurs = _servisler.Kurs.Listele().FirstOrDefault(c => c.Id == kayit.KursId);
+            if (kayit.Durum == KayitDurumu.OnayBekliyor && kurs != null)
+            {
+                using var onay = new OdemeOnayFormu(kurs);
+                if (onay.ShowDialog(this) != DialogResult.OK)
+                    return;
+            }
 
             SonucuGoster(_servisler.Kayit.YerTeklifiniKabulEt(kayit.Id));
             ListeyiYenile();

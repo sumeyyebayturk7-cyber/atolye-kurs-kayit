@@ -36,6 +36,9 @@
             lstKurslar = new ListBox();
             label1 = new Label();
             pnlKursAdi = new Panel();
+            label9 = new Label();
+            pnlUcret = new Panel();
+            txtUcret = new TextBox();
             cmbKursAdi = new ComboBox();
             label2 = new Label();
             pnlTarih = new Panel();
@@ -62,6 +65,7 @@
             pnlKart.SuspendLayout();
             pnlListe.SuspendLayout();
             pnlKursAdi.SuspendLayout();
+            pnlUcret.SuspendLayout();
             pnlTarih.SuspendLayout();
             pnlKontenjan.SuspendLayout();
             pnlBaslangic.SuspendLayout();
@@ -101,6 +105,8 @@
             pnlKart.Controls.Add(pnlListe);
             pnlKart.Controls.Add(label1);
             pnlKart.Controls.Add(pnlKursAdi);
+            pnlKart.Controls.Add(label9);
+            pnlKart.Controls.Add(pnlUcret);
             pnlKart.Controls.Add(label2);
             pnlKart.Controls.Add(pnlTarih);
             pnlKart.Controls.Add(label7);
@@ -174,12 +180,12 @@
             // pnlKursAdi
             // 
             pnlKursAdi.BackColor = Color.Transparent;
-            pnlKursAdi.BackgroundImage = Properties.Resources.kutu_genis;
+            pnlKursAdi.BackgroundImage = Properties.Resources.kutu_dar;
             pnlKursAdi.BackgroundImageLayout = ImageLayout.Stretch;
             pnlKursAdi.Controls.Add(cmbKursAdi);
             pnlKursAdi.Location = new Point(470, 58);
             pnlKursAdi.Name = "pnlKursAdi";
-            pnlKursAdi.Size = new Size(420, 48);
+            pnlKursAdi.Size = new Size(200, 48);
             pnlKursAdi.TabIndex = 7;
             // 
             // cmbKursAdi
@@ -193,8 +199,42 @@
             cmbKursAdi.Items.AddRange(new object[] { "Seramik Atölyesi", "Suluboya Resim", "Takı Tasarımı", "Fotoğrafçılık", "Ahşap İşleri", "Ekmek ve Hamur İşleri" });
             cmbKursAdi.Location = new Point(10, 8);
             cmbKursAdi.Name = "cmbKursAdi";
-            cmbKursAdi.Size = new Size(400, 33);
+            cmbKursAdi.Size = new Size(180, 33);
             cmbKursAdi.TabIndex = 8;
+            cmbKursAdi.SelectedIndexChanged += CmbKursAdi_SelectedIndexChanged;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.BackColor = Color.Transparent;
+            label9.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            label9.ForeColor = Color.FromArgb(154, 160, 174);
+            label9.Location = new Point(700, 34);
+            label9.Name = "label9";
+            label9.TabIndex = 31;
+            label9.Text = "Saatlik ücret (TL)";
+            // 
+            // pnlUcret
+            // 
+            pnlUcret.BackColor = Color.Transparent;
+            pnlUcret.BackgroundImage = Properties.Resources.kutu_dar;
+            pnlUcret.BackgroundImageLayout = ImageLayout.Stretch;
+            pnlUcret.Controls.Add(txtUcret);
+            pnlUcret.Location = new Point(700, 58);
+            pnlUcret.Name = "pnlUcret";
+            pnlUcret.Size = new Size(200, 48);
+            pnlUcret.TabIndex = 32;
+            // 
+            // txtUcret
+            // 
+            txtUcret.BackColor = Color.FromArgb(15, 16, 20);
+            txtUcret.BorderStyle = BorderStyle.None;
+            txtUcret.Font = new Font("Segoe UI", 12F);
+            txtUcret.ForeColor = Color.FromArgb(245, 247, 255);
+            txtUcret.Location = new Point(16, 11);
+            txtUcret.Name = "txtUcret";
+            txtUcret.Size = new Size(168, 27);
+            txtUcret.TabIndex = 33;
             // 
             // label2
             // 
@@ -514,6 +554,8 @@
             pnlKart.ResumeLayout(false);
             pnlListe.ResumeLayout(false);
             pnlKursAdi.ResumeLayout(false);
+            pnlUcret.ResumeLayout(false);
+            pnlUcret.PerformLayout();
             pnlTarih.ResumeLayout(false);
             pnlTarih.PerformLayout();
             pnlKontenjan.ResumeLayout(false);
@@ -536,6 +578,9 @@
         private ListBox lstKurslar;
         private Label label1;
         private Panel pnlKursAdi;
+        private Label label9;
+        private Panel pnlUcret;
+        private TextBox txtUcret;
         private ComboBox cmbKursAdi;
         private Label label2;
         private Panel pnlTarih;

@@ -50,7 +50,8 @@ namespace AtolyeKursKayit.UI
 
                 string durum = DurumYazisi(k);
 
-                lstKurslar.Items.Add($"{k.Ad} · {k.Tarih:dd.MM.yyyy} · {k.Baslangic:hh\\:mm}-{k.Bitis:hh\\:mm} · {salonAdi} · {egitmenAdi} · {durum}");
+                string ucret = $"saatlik {k.SaatlikUcret} TL · toplam {KayitServisi.TutarYazisi(k.ToplamUcret())}";
+                lstKurslar.Items.Add($"{k.Ad} · {k.Tarih:dd.MM.yyyy} · {k.Baslangic:hh\\:mm}-{k.Bitis:hh\\:mm} · {salonAdi} · {egitmenAdi} · {ucret} · {durum}");
             }
         }
 
@@ -82,6 +83,22 @@ namespace AtolyeKursKayit.UI
             }
 
             Kurs secili = _gosterilenKurslar[lstKurslar.SelectedIndex];
+
+            // Yer varsa önce ödeme onayı istenir; kontenjan doluysa bekleme listesine alınacağı söylenir (ödeme alınmaz).
+            if (secili.Aktif && _servisler.Kayit.BosYerVarMi(secili.Id))
+            {
+                using var onay = new OdemeOnayFormu(secili);
+                if (onay.ShowDialog(this) != DialogResult.OK)
+                    return;
+            }
+            else if (secili.Aktif)
+            {
+                DialogResult cevap = MessageBox.Show("Bu kursun kontenjanı dolu. Bekleme listesine alınacaksınız; yer açılınca ödeme yapacaksınız. Devam edilsin mi?",
+                    "Bekleme listesi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (cevap != DialogResult.Yes)
+                    return;
+            }
+
             IslemSonucu sonuc = _servisler.Kayit.KayitOl(_katilimci.Id, secili.Id);
 
             if (sonuc.Basarili)

@@ -13,6 +13,7 @@ namespace AtolyeKursKayit.Entities
         public bool Odendi { get; private set; }
         public decimal OdenenTutar { get; private set; }
         public bool IadeEdildi { get; private set; }
+        public DateTime? OdemeZamani { get; private set; }
 
         public Kayit(int katilimciId, int kursId, KayitDurumu baslangicDurumu)
         {
@@ -47,6 +48,7 @@ namespace AtolyeKursKayit.Entities
 
             Odendi = true;
             OdenenTutar = tutar;
+            OdemeZamani = DateTime.Now;
             return true;
         }
 
