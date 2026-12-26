@@ -13,6 +13,11 @@ namespace AtolyeKursKayit.UI
         private readonly DateTime? _oncekiGiris;
         private readonly Katilimci? _katilimci;
 
+        // Windows ölçeklendirmesi (%125, %150...) ekranı büyütebilir. Bu yüzden konumlar sabit sayılarla
+        // değil, ekran gösterildikten sonraki gerçek konumlarından okunur.
+        private bool _konumlarOkundu;
+        private int _ustBolumTop, _altBolumFarki, _satirMetinSol, _satirAvatarSol;
+
         public AnaSayfaFormu(Servisler servisler, Kullanici kullanici, DateTime? oncekiGiris)
         {
             InitializeComponent();
@@ -29,6 +34,15 @@ namespace AtolyeKursKayit.UI
 
         private void AnaSayfaFormu_Shown(object? sender, EventArgs e)
         {
+            if (!_konumlarOkundu)
+            {
+                _ustBolumTop = pnlProgram.Top;
+                _altBolumFarki = pnlAlt.Top - pnlProgram.Top;
+                _satirMetinSol = lblSatir1.Left;
+                _satirAvatarSol = lblSatirAvatar1.Left;
+                _konumlarOkundu = true;
+            }
+
             VerileriYenile();
         }
 
@@ -53,7 +67,10 @@ namespace AtolyeKursKayit.UI
             };
             btnIstatistik.Visible = istatistikHazir;
 
-            int y = 66;
+            // Aralıklar sabit sayı değil, düğmenin gerçek yüksekliğinden hesaplanır;
+            // böylece Windows ölçeklendirmesi (%125, %150) açıkken de maddeler üst üste binmez.
+            int bosluk = Math.Max(4, btnAnaSayfa.Height / 9);
+            int y = lblUygulama.Bottom + bosluk * 3;
             foreach (var grup in gruplar)
             {
                 grup.baslik.Visible = grup.gorunur;
@@ -64,14 +81,18 @@ namespace AtolyeKursKayit.UI
                     continue;
 
                 grup.baslik.Top = y;
-                y += 24;
+                y += grup.baslik.Height + bosluk;
                 foreach (Button dugme in grup.dugmeler)
                 {
                     dugme.Top = y;
-                    y += 40;
+                    y += dugme.Height + bosluk;
                 }
-                y += 8;
+                y += bosluk * 2;
             }
+
+            // Menü düğmelerinin arka plan resmi tekrarlanmasın, düğme boyuna uzatılsın (ölçeklendirmede önemli).
+            foreach (Button dugme in pnlMenu.Controls.OfType<Button>())
+                dugme.BackgroundImageLayout = ImageLayout.Stretch;
 
             btnAnaSayfa.BackgroundImage = Properties.Resources.menu_secili;
             btnAnaSayfa.ForeColor = Color.White;
@@ -214,11 +235,12 @@ namespace AtolyeKursKayit.UI
             if (goster)
                 lblUyari.Text = $"(!)  {kursAdi} kursunda yer açıldı. Kayıtlarım'dan cevap verin.";
 
-            int kayma = goster ? 0 : -56;
-            pnlProgram.Top = 256 + kayma;
-            pnlEgitmenler.Top = 256 + kayma;
-            pnlAlt.Top = 528 + kayma;
-            pnlNasil.Top = 528 + kayma;
+            // Uyarı varsa bölümler tasarımdaki yerinde durur; yoksa uyarının yerine çıkar.
+            int ust = goster ? _ustBolumTop : pnlUyari.Top;
+            pnlProgram.Top = ust;
+            pnlEgitmenler.Top = ust;
+            pnlAlt.Top = ust + _altBolumFarki;
+            pnlNasil.Top = ust + _altBolumFarki;
         }
 
         // Bugün kurs varsa bugünün programı, yoksa en yakın 3 kurs gösterilir.
@@ -356,7 +378,7 @@ namespace AtolyeKursKayit.UI
                     continue;
 
                 var s = satirlar[i];
-                metin.Left = s.avatar != null ? 62 : 20;
+                metin.Left = s.avatar != null ? _satirMetinSol : _satirAvatarSol;
                 metin.Text = s.metin;
                 sag.Text = s.sag;
                 if (s.avatar != null)
@@ -368,7 +390,7 @@ namespace AtolyeKursKayit.UI
                 {
                     rozet.Text = s.rozet;
                     rozet.Image = s.rozetResmi;
-                    rozet.Left = metin.Right + 10;
+                    rozet.Left = metin.Right + metin.Height / 2;
                 }
             }
         }
