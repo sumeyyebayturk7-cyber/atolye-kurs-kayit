@@ -90,6 +90,10 @@ namespace AtolyeKursKayit.UI
                 y += bosluk * 2;
             }
 
+            // Menü düğmelerinin arka plan resmi tekrarlanmasın, düğme boyuna uzatılsın (ölçeklendirmede önemli).
+            foreach (Button dugme in pnlMenu.Controls.OfType<Button>())
+                dugme.BackgroundImageLayout = ImageLayout.Stretch;
+
             btnAnaSayfa.BackgroundImage = Properties.Resources.menu_secili;
             btnAnaSayfa.ForeColor = Color.White;
 
