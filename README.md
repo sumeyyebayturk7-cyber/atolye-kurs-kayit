@@ -22,9 +22,10 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 
 ## Kullanılan Teknolojiler
 
-- C# / .NET 10.0
+- C# / .NET 10.0, Windows Forms
 - Windows Forms
-- MySQL (okulun sunucusu; bağlantı için `MySqlConnector` paketi kullanılır)
+- MySQL 8.0 (okulun sunucusu)
+- Bağımlılık: `MySqlConnector` 2.6.1 (NuGet; DAL projesinde, derlemede kendiliğinden indirilir)
 
 ## Katmanlı Yapı
 
@@ -35,9 +36,9 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 | İş kuralları | `AtolyeKursKayit.BLL` | Servisler (Kurs, Kayit, Katilimci, Salon, Atolye, Hesap, Istatistik); her işlem `IslemSonucu` döndürür |
 | Arayüz | `AtolyeKursKayit.UI` | Windows Forms ekranları; servislere `Servisler` nesnesi üzerinden ulaşır, DAL'a doğrudan erişmez |
 
-MySQL'e geçildiğinde aynı arayüzleri kullanan MySQL depoları yazılacak ve sadece `Servisler` sınıfındaki depo seçimi değişecek.
+Servisler sadece `I...Deposu` arayüzlerini bilir. Hangi depoyla çalışılacağını `Servisler` sınıfı seçer: programda MySQL depoları kullanılır, iş kuralları depodan bağımsızdır.
 
-UML sınıf diyagramı: `docs/uml/sinif-diyagrami.drawio` (Sayfa-1: kurs ve kayıt sınıfları, Sayfa-2: hesaplar).
+UML sınıf diyagramı: `docs/uml/sinif-diyagrami.drawio` (Sayfa-1: kurs ve kayıt sınıfları, Sayfa-2: hesaplar). Veri modeli (tablolar ve ilişkiler): `docs/veri-modeli.md`.
 
 ## Temel Özellikler
 
@@ -69,6 +70,8 @@ Proje tanımındaki özelliklerin üzerine, ekip kararıyla sonradan eklendi:
 
 ## Kullanım Senaryoları
 
+Adımları, beklenen ve gerçekleşen sonuçlarıyla başarılı ve başarısız senaryolar: `docs/senaryolar.md`. Kısaca:
+
 1. **İlk açılış:** Program ilk kez açıldığında yönetici hesabı oluşturulur. Sonra açılış ekranından giriş yapılır ya da kayıt olunur.
 2. **Kayıt ve kurs seçimi:** Katılımcı ad, soyad, doğum tarihi ve şifreyle hesap açar, giriş yapar, **Kurslar**'dan bir kurs seçer, ödeme onayını görür ve onaylar.
 3. **Bekleme listesi:** Kontenjan doluysa katılımcı bekleme listesine alınır. Bir kayıt iptal edilince sıradakine yer teklif edilir; katılımcı **Kayıtlarım**'dan kabul ederse ödeme o an alınır.
@@ -95,6 +98,7 @@ Proje tanımındaki özelliklerin üzerine, ekip kararıyla sonradan eklendi:
 Notlar:
 - Bağlantı bilgileri koda ya da bir dosyaya yazılmaz; sadece program açıkken bellekte tutulur. Sorgularda parametre kullanılır.
 - Tablolar ilk bağlantıda program tarafından kurulur ve 12 salon ile 6 personel (4 eğitmen, 2 çalışan; isimler uydurmadır) eklenir. Aynı komutlar `database/kurulum.sql` dosyasında da vardır.
+- Boş bir veritabanına elle kurmak için phpMyAdmin'de `db_...` veritabanını seçip **SQL** sekmesinde önce `database/kurulum.sql`, sonra isterseniz `database/ornek-veri.sql` (kişisel bilgi içermeyen 5 örnek kurs) çalıştırılır.
 - Veriler kalıcıdır; yönetici ekranı sadece ilk açılışta çıkar.
 
 ## Katkı Özeti
