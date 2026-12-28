@@ -24,14 +24,14 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 
 - C# / .NET 10.0
 - Windows Forms
-- MySQL (bağlantı son aşamada eklenecek; şu an veriler bellekte tutuluyor)
+- MySQL (okulun sunucusu; bağlantı için `MySqlConnector` paketi kullanılır)
 
 ## Katmanlı Yapı
 
 | Katman | Proje | Görevi |
 |---|---|---|
 | Varlıklar | `AtolyeKursKayit.Entities` | Kisi, Katilimci, Calisan, Kurs, Salon, Kayit, Kullanici, GirisKaydi, Rol, KayitDurumu, KursTurleri |
-| Veri erişimi | `AtolyeKursKayit.DAL` | `I...Deposu` arayüzleri ve bellek depoları (`Bellek...Deposu`) |
+| Veri erişimi | `AtolyeKursKayit.DAL` | `I...Deposu` arayüzleri, MySQL depoları (`MySql...Deposu`) ve veritabanı olmadan deneme için bellek depoları (`Bellek...Deposu`) |
 | İş kuralları | `AtolyeKursKayit.BLL` | Servisler (Kurs, Kayit, Katilimci, Salon, Atolye, Hesap, Istatistik); her işlem `IslemSonucu` döndürür |
 | Arayüz | `AtolyeKursKayit.UI` | Windows Forms ekranları; servislere `Servisler` nesnesi üzerinden ulaşır, DAL'a doğrudan erişmez |
 
@@ -85,12 +85,17 @@ Proje tanımındaki özelliklerin üzerine, ekip kararıyla sonradan eklendi:
 
 ## Çalıştırma
 
-1. `AtolyeKursKayit/AtolyeKursKayit.slnx` dosyasını Visual Studio ile açın.
-2. Başlangıç projesi `AtolyeKursKayit.UI` olmalı.
-3. **Derle → Çözümü Yeniden Derle**, sonra çalıştırın.
-4. İlk açılışta yönetici hesabını oluşturun.
+1. Okul dışındaysanız üniversitenin VPN bağlantısını açın (sunucu üniversite iç ağındadır).
+2. `AtolyeKursKayit/AtolyeKursKayit.slnx` dosyasını Visual Studio ile açın. `MySqlConnector` paketi derlemede kendiliğinden indirilir.
+3. Başlangıç projesi `AtolyeKursKayit.UI` olmalı.
+4. **Derle → Çözümü Yeniden Derle**, sonra çalıştırın.
+5. Açılan **Veritabanı bağlantısı** ekranında öğrenci numarasını ve MySQL şifresini girip **Bağlan**'a basın. Sunucu ve port hazır gelir; veritabanı adı `db_` + öğrenci numarası olarak kendiliğinden dolar.
+6. İlk açılışta yönetici hesabını oluşturun.
 
-Not: Şu an veriler bellekte tutulduğu için program kapanınca hesaplar ve kayıtlar silinir; yönetici ekranı her açılışta çıkar. Denemeyi kolaylaştırmak için 3 örnek kurs hazır gelir; 4 eğitmen ve 2 çalışan kalıcıdır (isimler uydurmadır). MySQL bağlantısıyla veriler kalıcı olacak.
+Notlar:
+- Bağlantı bilgileri koda ya da bir dosyaya yazılmaz; sadece program açıkken bellekte tutulur. Sorgularda parametre kullanılır.
+- Tablolar ilk bağlantıda program tarafından kurulur ve 12 salon ile 6 personel (4 eğitmen, 2 çalışan; isimler uydurmadır) eklenir. Aynı komutlar `database/kurulum.sql` dosyasında da vardır.
+- Veriler kalıcıdır; yönetici ekranı sadece ilk açılışta çıkar.
 
 ## Katkı Özeti
 

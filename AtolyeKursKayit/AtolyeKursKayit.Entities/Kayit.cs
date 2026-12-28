@@ -23,6 +23,23 @@ namespace AtolyeKursKayit.Entities
             KayitZamani = DateTime.Now;
         }
 
+        // Veritabanından okunan bir kaydı, kaydedildiği durumuyla yeniden oluşturur.
+        // Sadece depolar kullanır; durum yine dışarıdan doğrudan değiştirilemez.
+        public static Kayit Yukle(int id, int katilimciId, int kursId, KayitDurumu durum, DateTime kayitZamani,
+            bool katildi, bool odendi, decimal odenenTutar, bool iadeEdildi, DateTime? odemeZamani)
+        {
+            return new Kayit(katilimciId, kursId, durum)
+            {
+                Id = id,
+                KayitZamani = kayitZamani,
+                Katildi = katildi,
+                Odendi = odendi,
+                OdenenTutar = odenenTutar,
+                IadeEdildi = iadeEdildi,
+                OdemeZamani = odemeZamani
+            };
+        }
+
         public bool YerTeklifEt()
         {
             if (Durum != KayitDurumu.Beklemede)

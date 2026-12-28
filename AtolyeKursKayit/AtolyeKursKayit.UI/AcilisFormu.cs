@@ -5,11 +5,13 @@ namespace AtolyeKursKayit.UI
 {
     public partial class AcilisFormu : Form
     {
-        private readonly Servisler _servisler = new Servisler();
+        private readonly Servisler _servisler;
 
-        public AcilisFormu()
+        // Servisler, bağlantı ekranında veritabanına bağlanınca oluşturulup buraya verilir.
+        public AcilisFormu(Servisler servisler)
         {
             InitializeComponent();
+            _servisler = servisler;
         }
 
         // Program ilk açıldığında hiç yönetici yoksa önce yönetici hesabı oluşturulur.
