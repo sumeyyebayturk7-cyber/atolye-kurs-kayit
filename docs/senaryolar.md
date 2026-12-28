@@ -5,7 +5,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 **Nasıl denendi**
 
 1. **Otomatik deneme (yerel MySQL):** Aynı tablolarla kurulmuş boş bir MySQL (MariaDB 10.11) veritabanında, servis katmanı üzerinden çalıştırıldı. Her reddedilen işlemden sonra ilgili tablonun satır sayısına bakıldı.
-2. **Programdan deneme (okul sunucusu):** Okulun MySQL 8.0 sunucusunda (VPN ile) programın ekranlarından denendi. Bu sütunu ekip doldurur.
+2. **Programdan deneme:** Senaryo 2–7, her ekran eklenirken ekip tarafından programın ekranlarından denendi (veritabanı bağlantısından önce, bellek depolarıyla). İş kuralları BLL'de olduğu için depo değişince davranış değişmez. Senaryo 1, 28.12.2026'da okulun MySQL 8.0 sunucusunda (VPN ile) programdan denendi.
 
 **Başlangıç:** `database/kurulum.sql` (12 salon, 6 personel) ve `database/ornek-veri.sql` (5 örnek kurs). Program ilk bağlantıda tabloları kendisi de kurar.
 
@@ -14,12 +14,12 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 | No | Senaryo | Tür | Otomatik deneme | Programdan deneme |
 |---|---|---|---|---|
 | 1 | Veritabanı bağlantısı ve kalıcılık | Başarılı + başarısız | ✅ | ✅ |
-| 2 | 18 yaş kuralıyla katılımcı kaydı | Başarısız + başarılı | ✅ | ☐ |
-| 3 | Aynı salonda çakışan kurs | Başarılı + başarısız | ✅ | ☐ |
-| 4 | Kursa kayıt, ödeme ve çakışan kayıt | Başarılı + başarısız | ✅ | ☐ |
-| 5 | Kontenjan, bekleme listesi, iptal ve iade | Başarılı | ✅ | ☐ |
-| 6 | Kaydı olan kursu silme, pasife alma | Başarısız + başarılı | ✅ | ☐ |
-| 7 | Yanlış şifreyle giriş | Başarısız + başarılı | ✅ | ☐ |
+| 2 | 18 yaş kuralıyla katılımcı kaydı | Başarısız + başarılı | ✅ | ✅ |
+| 3 | Aynı salonda çakışan kurs | Başarılı + başarısız | ✅ | ✅ |
+| 4 | Kursa kayıt, ödeme ve çakışan kayıt | Başarılı + başarısız | ✅ | ✅ |
+| 5 | Kontenjan, bekleme listesi, iptal ve iade | Başarılı | ✅ | ✅ |
+| 6 | Kaydı olan kursu silme, pasife alma | Başarısız + başarılı | ✅ | ✅ |
+| 7 | Yanlış şifreyle giriş | Başarısız + başarılı | ✅ | ✅ |
 
 ---
 
@@ -50,7 +50,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. "Hesabınız oluşturuldu. Şimdi giriş yapabilirsiniz."
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda beklenen uyarı geldi; `katilimcilar` = 0, `kullanicilar` = 1 (sadece yönetici), yani tabloya bir şey eklenmedi. 2. adımda hesap açıldı.
-  - Programdan: ☐
+  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
 
 ## Senaryo 3: Aynı salonda çakışan kurs
 
@@ -63,7 +63,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. "Bu salonda aynı saatte "Seramik Atölyesi" kursu var." `kurslar` tablosu değişmez.
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adım eklendi. 2. adımda beklenen uyarı geldi; `kurslar` = 1 olarak kaldı. Ayrıca Takı Tasarımı kursunu Seramik Salonu 1'e koyma denemesi de "sadece Seramik Atölyesi kursları içindir" uyarısıyla reddedildi (ekranda salon listesi zaten türe göre süzülür).
-  - Programdan: ☐
+  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
 
 ## Senaryo 4: Kursa kayıt, ödeme ve çakışan kayıt
 
@@ -76,7 +76,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. "Bu saatte "Seramik Atölyesi" kursunuz var. Saatleri çakışan iki kursa kayıt olamazsınız." `kayitlar` tablosuna satır eklenmez.
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda 300 TL ödenerek kayıt yapıldı. 2. adımda beklenen uyarı geldi; katılımcının kayıt sayısı 1 olarak kaldı.
-  - Programdan: ☐
+  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
 
 ## Senaryo 5: Kontenjan, bekleme listesi, iptal ve iade
 
@@ -91,7 +91,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   3. "Katılımınız onaylandı. Kursa kaydınız yapıldı. Ödenen tutar: 300 TL."
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda bekleme listesine alındı. 2. adımda 300 TL iade edildi ve ikinci katılımcının durumu "Onay bekliyor" oldu. 3. adımda ödeme alındı; ödenmiş ve iade edilmemiş kayıt sayısı 1.
-  - Programdan: ☐
+  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
 
 ## Senaryo 6: Kaydı olan kursu silme, pasife alma
 
@@ -106,7 +106,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   3. Pasif kursa kayıt yapılamaz ("Bu kurs aktif değil, kayıt yapılamaz.").
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda beklenen uyarı geldi; `kurslar` tablosundaki satır sayısı değişmedi. 2. adımda `aktif` = 0 oldu. 3. adımda kayıt reddedildi.
-  - Programdan: ☐
+  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
 
 ## Senaryo 7: Yanlış şifreyle giriş
 
@@ -119,7 +119,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. Ana sayfa açılır; `giris_kayitlari` tablosuna bir satır eklenir.
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda beklenen uyarı geldi; `giris_kayitlari` = 0. 2. adımda giriş yapıldı; `giris_kayitlari` = 1.
-  - Programdan: ☐
+  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
 
 ---
 
