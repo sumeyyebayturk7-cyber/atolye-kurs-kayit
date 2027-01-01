@@ -20,6 +20,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 | 5 | Kontenjan, bekleme listesi, iptal ve iade | Başarılı | ✅ | ✅ |
 | 6 | Kaydı olan kursu silme, pasife alma | Başarısız + başarılı | ✅ | ✅ |
 | 7 | Yanlış şifreyle giriş | Başarısız + başarılı | ✅ | ✅ |
+| 8 | Program açıkken bağlantının kopması | Başarısız | ✅ | ☐ |
 
 ---
 
@@ -120,6 +121,20 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda beklenen uyarı geldi; `giris_kayitlari` = 0. 2. adımda giriş yapıldı; `giris_kayitlari` = 1.
   - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
+
+## Senaryo 8: Program açıkken bağlantının kopması
+
+- **Başlangıç verisi:** Herhangi bir veritabanı; program bağlanmış ve açık.
+- **Adımlar:**
+  1. Program açıkken VPN bağlantısını kesin.
+  2. 5 saniye bekleyip bir ekran açın ya da bir işlem yapın (örneğin **Kurslar**).
+  3. VPN'i tekrar bağlayıp işlemi yeniden yapın.
+- **Beklenen sonuç:**
+  2. Program kapanmaz; "Veritabanına ulaşılamadı. İnternet ve VPN bağlantınızı kontrol edip işlemi tekrar deneyin." uyarısı çıkar.
+  3. İşlem normal şekilde yapılır.
+- **Gerçekleşen sonuç:**
+  - Otomatik: Bağlandıktan sonra yerel MySQL sunucusu durduruldu; bir sonraki okumada beklenen uyarı metni üretildi.
+  - Programdan: ☐
 
 ---
 

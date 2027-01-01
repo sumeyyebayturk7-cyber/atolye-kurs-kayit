@@ -5,10 +5,13 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlKursDeposu : MySqlDepoTemeli, IKursDeposu
     {
+        private readonly KisaOnbellek<Kurs> _onbellek = new KisaOnbellek<Kurs>();
+
         public MySqlKursDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 
         public void Ekle(Kurs kurs)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand(
                 @"INSERT INTO kurslar (ad, tarih, baslangic, bitis, salon_id, egitmen_id, kontenjan, aktif, saatlik_ucret)
@@ -18,7 +21,9 @@ namespace AtolyeKursKayit.DAL
             kurs.Id = (int)komut.LastInsertedId;
         }
 
-        public List<Kurs> Listele()
+        public List<Kurs> Listele() => _onbellek.Al(Oku);
+
+        private List<Kurs> Oku()
         {
             var liste = new List<Kurs>();
             using var baglanti = BaglantiAc();
@@ -46,6 +51,7 @@ namespace AtolyeKursKayit.DAL
 
         public void Guncelle(Kurs kurs)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand(
                 @"UPDATE kurslar SET ad = @ad, tarih = @tarih, baslangic = @baslangic, bitis = @bitis, salon_id = @salon,
@@ -57,6 +63,7 @@ namespace AtolyeKursKayit.DAL
 
         public void Sil(int id)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand("DELETE FROM kurslar WHERE id = @id;", baglanti);
             komut.Parameters.AddWithValue("@id", id);

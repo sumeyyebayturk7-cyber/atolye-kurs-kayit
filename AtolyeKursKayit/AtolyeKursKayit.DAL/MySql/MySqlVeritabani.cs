@@ -35,6 +35,17 @@ namespace AtolyeKursKayit.DAL
             }
         }
 
+        // Program çalışırken bağlantı koparsa (VPN kapandı, ağ gitti) fırlayan hatayı tanır.
+        public static bool BaglantiHatasiMi(Exception ex)
+        {
+            for (Exception? e = ex; e != null; e = e.InnerException)
+            {
+                if (e is MySqlException || e is System.Net.Sockets.SocketException || e is TimeoutException || e is IOException)
+                    return true;
+            }
+            return false;
+        }
+
         private static string HataMesaji(MySqlException ex)
         {
             switch (ex.ErrorCode)

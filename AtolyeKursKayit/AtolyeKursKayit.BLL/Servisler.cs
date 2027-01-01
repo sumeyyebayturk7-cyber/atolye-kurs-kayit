@@ -67,5 +67,15 @@ namespace AtolyeKursKayit.BLL
             servisler = new Servisler(baglantiCumlesi);
             return IslemSonucu.Basari("Veritabanına bağlanıldı.");
         }
+
+        // Beklenmeyen bir hata olduğunda ekranda gösterilecek Türkçe mesaj.
+        // Arayüz veritabanı katmanını bilmez; hatanın bağlantıdan mı geldiğine burada bakılır.
+        public static string HataMesaji(Exception ex)
+        {
+            if (MySqlVeritabani.BaglantiHatasiMi(ex))
+                return "Veritabanına ulaşılamadı. İnternet ve VPN bağlantınızı kontrol edip işlemi tekrar deneyin.\n\nSon işlem kaydedilmemiş olabilir; listeyi yenileyip kontrol edin.";
+
+            return "Beklenmeyen bir hata oluştu: " + ex.Message;
+        }
     }
 }

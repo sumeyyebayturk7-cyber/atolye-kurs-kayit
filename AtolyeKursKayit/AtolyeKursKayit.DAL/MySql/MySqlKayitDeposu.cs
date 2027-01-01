@@ -5,10 +5,13 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlKayitDeposu : MySqlDepoTemeli, IKayitDeposu
     {
+        private readonly KisaOnbellek<Kayit> _onbellek = new KisaOnbellek<Kayit>();
+
         public MySqlKayitDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 
         public void Ekle(Kayit kayit)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand(
                 @"INSERT INTO kayitlar (katilimci_id, kurs_id, durum, kayit_zamani, katildi, odendi, odenen_tutar, iade_edildi, odeme_zamani)
@@ -18,7 +21,9 @@ namespace AtolyeKursKayit.DAL
             kayit.Id = (int)komut.LastInsertedId;
         }
 
-        public List<Kayit> Listele()
+        public List<Kayit> Listele() => _onbellek.Al(Oku);
+
+        private List<Kayit> Oku()
         {
             var liste = new List<Kayit>();
             using var baglanti = BaglantiAc();
@@ -45,6 +50,7 @@ namespace AtolyeKursKayit.DAL
 
         public void Guncelle(Kayit kayit)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand(
                 @"UPDATE kayitlar SET katilimci_id = @katilimci, kurs_id = @kurs, durum = @durum, kayit_zamani = @zaman,

@@ -23,7 +23,6 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 ## Kullanılan Teknolojiler
 
 - C# / .NET 10.0, Windows Forms
-- Windows Forms
 - MySQL 8.0 (okulun sunucusu)
 - Bağımlılık: `MySqlConnector` 2.6.1 (NuGet; DAL projesinde, derlemede kendiliğinden indirilir)
 
@@ -37,6 +36,8 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 | Arayüz | `AtolyeKursKayit.UI` | Windows Forms ekranları; servislere `Servisler` nesnesi üzerinden ulaşır, DAL'a doğrudan erişmez |
 
 Servisler sadece `I...Deposu` arayüzlerini bilir. Hangi depoyla çalışılacağını `Servisler` sınıfı seçer: programda MySQL depoları kullanılır, iş kuralları depodan bağımsızdır.
+
+Proje raporu: `docs/Proje_Raporu.pdf`. Tanıtım videosu: `docs/Proje_Tanitim.mp4`.
 
 UML sınıf diyagramı: `docs/uml/sinif-diyagrami.drawio` (Sayfa-1: kurs ve kayıt sınıfları, Sayfa-2: hesaplar). Veri modeli (tablolar ve ilişkiler): `docs/veri-modeli.md`.
 
@@ -100,6 +101,7 @@ Notlar:
 - Tablolar ilk bağlantıda program tarafından kurulur ve 12 salon ile 6 personel (4 eğitmen, 2 çalışan; isimler uydurmadır) eklenir. Aynı komutlar `database/kurulum.sql` dosyasında da vardır.
 - Boş bir veritabanına elle kurmak için phpMyAdmin'de `db_...` veritabanını seçip **SQL** sekmesinde önce `database/kurulum.sql`, sonra isterseniz `database/ornek-veri.sql` (kişisel bilgi içermeyen 5 örnek kurs) çalıştırılır.
 - Veriler kalıcıdır; yönetici ekranı sadece ilk açılışta çıkar.
+- Program çalışırken bağlantı koparsa (örneğin VPN kapanırsa) uygulama kapanmaz, uyarı gösterir. Ekranların VPN üzerinden hızlı açılması için okunan listeler 5 saniye hatırlanır; ekleme, güncelleme ve silmede hemen yenilenir.
 
 ## Katkı Özeti
 

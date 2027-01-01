@@ -5,10 +5,13 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlKatilimciDeposu : MySqlDepoTemeli, IKatilimciDeposu
     {
+        private readonly KisaOnbellek<Katilimci> _onbellek = new KisaOnbellek<Katilimci>();
+
         public MySqlKatilimciDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 
         public void Ekle(Katilimci katilimci)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand("INSERT INTO katilimcilar (ad, soyad, dogum_tarihi) VALUES (@ad, @soyad, @dogum);", baglanti);
             komut.Parameters.AddWithValue("@ad", katilimci.Ad);
@@ -18,7 +21,9 @@ namespace AtolyeKursKayit.DAL
             katilimci.Id = (int)komut.LastInsertedId;
         }
 
-        public List<Katilimci> Listele()
+        public List<Katilimci> Listele() => _onbellek.Al(Oku);
+
+        private List<Katilimci> Oku()
         {
             var liste = new List<Katilimci>();
             using var baglanti = BaglantiAc();

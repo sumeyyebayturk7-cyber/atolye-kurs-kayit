@@ -5,10 +5,13 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlSalonDeposu : MySqlDepoTemeli, ISalonDeposu
     {
+        private readonly KisaOnbellek<Salon> _onbellek = new KisaOnbellek<Salon>();
+
         public MySqlSalonDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 
         public void Ekle(Salon salon)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand("INSERT INTO salonlar (ad, kurs_turu) VALUES (@ad, @tur);", baglanti);
             komut.Parameters.AddWithValue("@ad", salon.Ad);
@@ -17,7 +20,9 @@ namespace AtolyeKursKayit.DAL
             salon.Id = (int)komut.LastInsertedId;
         }
 
-        public List<Salon> Listele()
+        public List<Salon> Listele() => _onbellek.Al(Oku);
+
+        private List<Salon> Oku()
         {
             var liste = new List<Salon>();
             using var baglanti = BaglantiAc();
@@ -30,6 +35,7 @@ namespace AtolyeKursKayit.DAL
 
         public void Guncelle(Salon salon)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand("UPDATE salonlar SET ad = @ad, kurs_turu = @tur WHERE id = @id;", baglanti);
             komut.Parameters.AddWithValue("@ad", salon.Ad);
@@ -40,6 +46,7 @@ namespace AtolyeKursKayit.DAL
 
         public void Sil(int salonId)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand("DELETE FROM salonlar WHERE id = @id;", baglanti);
             komut.Parameters.AddWithValue("@id", salonId);

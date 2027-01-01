@@ -14,6 +14,11 @@ namespace AtolyeKursKayit.UI
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
+            // Bir ekranda beklenmeyen hata olursa (örneğin VPN koptu) program kapanmaz; uyarı gösterilir.
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (gonderen, e) =>
+                MessageBox.Show(Servisler.HataMesaji(e.Exception), "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
             // Önce okulun MySQL veritabanına bağlanılır; bağlantı kurulmadan program açılmaz.
             Servisler? servisler;
             using (var baglanti = new BaglantiFormu())
