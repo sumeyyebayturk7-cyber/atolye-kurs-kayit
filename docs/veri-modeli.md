@@ -5,87 +5,21 @@ Tablolar program ilk bağlandığında kurulur; aynı komutlar `database/kurulum
 
 ## Tablolar ve ilişkiler
 
-```mermaid
-erDiagram
-    salonlar ||--o{ kurslar : "kurs bir salonda yapılır"
-    calisanlar ||--o{ kurslar : "eğitmen kursu verir"
-    kurslar ||--o{ kayitlar : "kursa kayıtlar"
-    katilimcilar ||--o{ kayitlar : "katılımcının kayıtları"
-    kullanicilar ||--o{ giris_kayitlari : "hesabın girişleri"
-    katilimcilar |o--o| kullanicilar : "kisi_id (rol = Katılımcı)"
-    calisanlar |o--o| kullanicilar : "kisi_id (rol = Eğitmen / Çalışan)"
+![Veri modeli](veri-modeli.png)
 
-    salonlar {
-        INT id PK
-        VARCHAR ad
-        VARCHAR kurs_turu
-    }
-    calisanlar {
-        INT id PK
-        VARCHAR ad
-        VARCHAR soyad
-        VARCHAR gorev "Eğitmen / Çalışan"
-        VARCHAR brans
-    }
-    katilimcilar {
-        INT id PK
-        VARCHAR ad
-        VARCHAR soyad
-        DATE dogum_tarihi
-    }
-    kurslar {
-        INT id PK
-        VARCHAR ad "kurs türü"
-        DATE tarih
-        TIME baslangic
-        TIME bitis
-        INT salon_id FK
-        INT egitmen_id FK
-        INT kontenjan
-        TINYINT aktif
-        INT saatlik_ucret
-    }
-    kayitlar {
-        INT id PK
-        INT katilimci_id FK
-        INT kurs_id FK
-        INT durum "0 Kayıtlı, 1 Beklemede, 2 Onay bekliyor, 3 İptal"
-        DATETIME kayit_zamani
-        TINYINT katildi
-        TINYINT odendi
-        DECIMAL odenen_tutar
-        TINYINT iade_edildi
-        DATETIME odeme_zamani
-    }
-    kullanicilar {
-        INT id PK
-        VARCHAR ad
-        VARCHAR soyad
-        VARCHAR sifre_ozeti
-        VARCHAR tuz
-        INT rol "0 Katılımcı, 1 Eğitmen, 2 Yönetici, 3 Çalışan"
-        INT kisi_id
-        DATETIME kayit_zamani
-        DATETIME son_giris
-    }
-    giris_kayitlari {
-        INT id PK
-        INT kullanici_id FK
-        DATETIME zaman
-    }
-```
+Çizgi uçlarındaki **1** ve **0..\*** çokluğu gösterir: örneğin bir salonda 0..\* kurs olabilir, her kurs tek (1) salondadır.
 
-GitHub bu şemayı sayfada çizer. Visual Studio'da ya da düz metin olarak açıldığında aşağıdaki tablo aynı bilgiyi verir.
+Aşağıdaki tablo aynı bilgiyi yazıyla verir.
 
 | Tablo | Anahtar | İlişki (yabancı anahtar) | Ne tutar |
 |---|---|---|---|
 | `salonlar` | `id` | – | 12 sabit salon; her kurs türü için 2 tane (`kurs_turu`) |
 | `calisanlar` | `id` | – | Eğitmen ve çalışanlar (`gorev`, `brans`) |
 | `katilimcilar` | `id` | – | Kursa kayıt olan kişiler ve doğum tarihi (18 yaş kuralı) |
-| `kurslar` | `id` | `salon_id` → `salonlar.id`, `egitmen_id` → `calisanlar.id` | Kursun tarihi, saatleri, kontenjanı, saatlik ücreti, aktif/pasif durumu |
-| `kayitlar` | `id` | `katilimci_id` → `katilimcilar.id`, `kurs_id` → `kurslar.id` | Kayıt durumu, yoklama, ödeme ve iade bilgisi |
+| `kurslar` | `id` | `salon_id` → `salonlar.id` (salon 1 – 0..\* kurs), `egitmen_id` → `calisanlar.id` (eğitmen 1 – 0..\* kurs) | Kursun tarihi, saatleri, kontenjanı, saatlik ücreti, aktif/pasif durumu |
+| `kayitlar` | `id` | `katilimci_id` → `katilimcilar.id` (katılımcı 1 – 0..\* kayıt), `kurs_id` → `kurslar.id` (kurs 1 – 0..\* kayıt) | Kayıt durumu, yoklama, ödeme ve iade bilgisi |
 | `kullanicilar` | `id` | `kisi_id` → katılımcı ya da çalışan (role göre; yönetici için 0) | Giriş hesapları; şifrenin kendisi değil, PBKDF2 özeti ve tuzu |
-| `giris_kayitlari` | `id` | `kullanici_id` → `kullanicilar.id` | Her başarılı girişin zamanı (istatistik için) |
+| `giris_kayitlari` | `id` | `kullanici_id` → `kullanicilar.id` (hesap 1 – 0..\* giriş) | Her başarılı girişin zamanı (istatistik için) |
 
 ## Tutarlılık nasıl korunuyor
 
