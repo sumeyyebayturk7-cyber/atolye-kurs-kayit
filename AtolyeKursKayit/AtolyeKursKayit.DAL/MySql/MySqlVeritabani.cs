@@ -16,7 +16,9 @@ namespace AtolyeKursKayit.DAL
                 UserID = kullanici,
                 Password = sifre,
                 CharacterSet = "utf8mb4",
-                SslMode = MySqlSslMode.Preferred
+                SslMode = MySqlSslMode.Preferred,
+                // Bağlantı koptuğunda program 15 saniye beklemesin; 5 saniyede uyarı gösterilsin.
+                ConnectionTimeout = 5
             };
             return b.ConnectionString;
         }
