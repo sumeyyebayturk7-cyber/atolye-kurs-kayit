@@ -48,36 +48,50 @@ namespace AtolyeKursKayit.UI
 
         private void BtnHesapAc_Click(object? sender, EventArgs e)
         {
-            if (cmbHesapsiz.SelectedIndex < 0)
+            try
             {
-                MessageBox.Show("Hesabı olmayan eğitmen ya da çalışan kalmadı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
+                if (cmbHesapsiz.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Hesabı olmayan eğitmen ya da çalışan kalmadı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                Calisan secilen = _hesapsizPersonel[cmbHesapsiz.SelectedIndex];
+                IslemSonucu sonuc = _servisler.Hesap.PersonelHesabiAc(secilen.Id, txtEgitmenSifre.Text);
+                SonucuGoster(sonuc);
+
+                if (sonuc.Basarili)
+                {
+                    txtEgitmenSifre.Clear();
+                    ListeleriYenile();
+                }
             }
-
-            Calisan secilen = _hesapsizPersonel[cmbHesapsiz.SelectedIndex];
-            IslemSonucu sonuc = _servisler.Hesap.PersonelHesabiAc(secilen.Id, txtEgitmenSifre.Text);
-            SonucuGoster(sonuc);
-
-            if (sonuc.Basarili)
+            catch (Exception ex)
             {
-                txtEgitmenSifre.Clear();
-                ListeleriYenile();
+                HataGosterici.Goster(ex);
             }
         }
 
         private void BtnEgitmenEkle_Click(object? sender, EventArgs e)
         {
-            string brans = cmbBrans.SelectedItem?.ToString() ?? "";
-            IslemSonucu sonuc = _servisler.Hesap.EgitmenEkle(txtYeniAd.Text, txtYeniSoyad.Text, brans, txtYeniSifre.Text);
-            SonucuGoster(sonuc);
-
-            if (sonuc.Basarili)
+            try
             {
-                txtYeniAd.Clear();
-                txtYeniSoyad.Clear();
-                txtYeniSifre.Clear();
-                cmbBrans.SelectedIndex = -1;
-                ListeleriYenile();
+                string brans = cmbBrans.SelectedItem?.ToString() ?? "";
+                IslemSonucu sonuc = _servisler.Hesap.EgitmenEkle(txtYeniAd.Text, txtYeniSoyad.Text, brans, txtYeniSifre.Text);
+                SonucuGoster(sonuc);
+
+                if (sonuc.Basarili)
+                {
+                    txtYeniAd.Clear();
+                    txtYeniSoyad.Clear();
+                    txtYeniSifre.Clear();
+                    cmbBrans.SelectedIndex = -1;
+                    ListeleriYenile();
+                }
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
             }
         }
 

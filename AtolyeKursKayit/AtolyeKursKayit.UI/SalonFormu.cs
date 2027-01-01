@@ -46,56 +46,84 @@ namespace AtolyeKursKayit.UI
 
         private void LstSalonlar_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            Salon? secili = SeciliSalon();
-            if (secili != null)
-                txtSalonAdi.Text = secili.Ad;
+            try
+            {
+                Salon? secili = SeciliSalon();
+                if (secili != null)
+                    txtSalonAdi.Text = secili.Ad;
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnEkle_Click(object? sender, EventArgs e)
         {
-            Salon yeni = new Salon { Ad = txtSalonAdi.Text };
-            IslemSonucu sonuc = _servisler.Salon.Ekle(yeni);
-            SonucuGoster(sonuc);
+            try
+            {
+                Salon yeni = new Salon { Ad = txtSalonAdi.Text };
+                IslemSonucu sonuc = _servisler.Salon.Ekle(yeni);
+                SonucuGoster(sonuc);
 
-            if (sonuc.Basarili)
-                ListeyiYenile();
+                if (sonuc.Basarili)
+                    ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnGuncelle_Click(object? sender, EventArgs e)
         {
-            Salon? secili = SeciliSalon();
-            if (secili == null)
+            try
             {
-                MessageBox.Show("Lütfen listeden bir salon seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                Salon? secili = SeciliSalon();
+                if (secili == null)
+                {
+                    MessageBox.Show("Lütfen listeden bir salon seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                Salon guncel = new Salon { Id = secili.Id, Ad = txtSalonAdi.Text };
+                IslemSonucu sonuc = _servisler.Salon.Guncelle(guncel);
+                SonucuGoster(sonuc);
+
+                if (sonuc.Basarili)
+                    ListeyiYenile();
             }
-
-            Salon guncel = new Salon { Id = secili.Id, Ad = txtSalonAdi.Text };
-            IslemSonucu sonuc = _servisler.Salon.Guncelle(guncel);
-            SonucuGoster(sonuc);
-
-            if (sonuc.Basarili)
-                ListeyiYenile();
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnSil_Click(object? sender, EventArgs e)
         {
-            Salon? secili = SeciliSalon();
-            if (secili == null)
+            try
             {
-                MessageBox.Show("Lütfen listeden bir salon seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                Salon? secili = SeciliSalon();
+                if (secili == null)
+                {
+                    MessageBox.Show("Lütfen listeden bir salon seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult cevap = MessageBox.Show($"\"{secili.Ad}\" salonu silinsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (cevap != DialogResult.Yes)
+                    return;
+
+                IslemSonucu sonuc = _servisler.Salon.Sil(secili.Id);
+                SonucuGoster(sonuc);
+
+                if (sonuc.Basarili)
+                    ListeyiYenile();
             }
-
-            DialogResult cevap = MessageBox.Show($"\"{secili.Ad}\" salonu silinsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (cevap != DialogResult.Yes)
-                return;
-
-            IslemSonucu sonuc = _servisler.Salon.Sil(secili.Id);
-            SonucuGoster(sonuc);
-
-            if (sonuc.Basarili)
-                ListeyiYenile();
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void GenisDugme_MouseEnter(object? sender, EventArgs e)

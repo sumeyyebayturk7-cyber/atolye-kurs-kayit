@@ -18,14 +18,28 @@ namespace AtolyeKursKayit.UI
 
         private void BtnOnayla_Click(object? sender, EventArgs e)
         {
-            DialogResult = DialogResult.OK;
-            Close();
+            try
+            {
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnVazgec_Click(object? sender, EventArgs e)
         {
-            DialogResult = DialogResult.Cancel;
-            Close();
+            try
+            {
+                DialogResult = DialogResult.Cancel;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void OrtaDugme_MouseEnter(object? sender, EventArgs e)

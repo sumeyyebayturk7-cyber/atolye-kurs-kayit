@@ -82,45 +82,66 @@ namespace AtolyeKursKayit.UI
 
         private void BtnIptal_Click(object? sender, EventArgs e)
         {
-            Kayit? kayit = SeciliKayit();
-            if (kayit == null)
-                return;
+            try
+            {
+                Kayit? kayit = SeciliKayit();
+                if (kayit == null)
+                    return;
 
-            DialogResult cevap = MessageBox.Show("Bu kaydınız iptal edilsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (cevap != DialogResult.Yes)
-                return;
+                DialogResult cevap = MessageBox.Show("Bu kaydınız iptal edilsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (cevap != DialogResult.Yes)
+                    return;
 
-            SonucuGoster(_servisler.Kayit.IptalEt(kayit.Id));
-            ListeyiYenile();
+                SonucuGoster(_servisler.Kayit.IptalEt(kayit.Id));
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnKatiliyorum_Click(object? sender, EventArgs e)
         {
-            Kayit? kayit = SeciliKayit();
-            if (kayit == null)
-                return;
-
-            // Yer kesinleşince ödeme alınır: önce tutar gösterilip onay istenir.
-            Kurs? kurs = _servisler.Kurs.Listele().FirstOrDefault(c => c.Id == kayit.KursId);
-            if (kayit.Durum == KayitDurumu.OnayBekliyor && kurs != null)
+            try
             {
-                using var onay = new OdemeOnayFormu(kurs);
-                if (onay.ShowDialog(this) != DialogResult.OK)
+                Kayit? kayit = SeciliKayit();
+                if (kayit == null)
                     return;
-            }
 
-            SonucuGoster(_servisler.Kayit.YerTeklifiniKabulEt(kayit.Id));
-            ListeyiYenile();
+                // Yer kesinleşince ödeme alınır: önce tutar gösterilip onay istenir.
+                Kurs? kurs = _servisler.Kurs.Listele().FirstOrDefault(c => c.Id == kayit.KursId);
+                if (kayit.Durum == KayitDurumu.OnayBekliyor && kurs != null)
+                {
+                    using var onay = new OdemeOnayFormu(kurs);
+                    if (onay.ShowDialog(this) != DialogResult.OK)
+                        return;
+                }
+
+                SonucuGoster(_servisler.Kayit.YerTeklifiniKabulEt(kayit.Id));
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnVazgectim_Click(object? sender, EventArgs e)
         {
-            Kayit? kayit = SeciliKayit();
-            if (kayit == null)
-                return;
+            try
+            {
+                Kayit? kayit = SeciliKayit();
+                if (kayit == null)
+                    return;
 
-            SonucuGoster(_servisler.Kayit.YerTeklifiniReddet(kayit.Id));
-            ListeyiYenile();
+                SonucuGoster(_servisler.Kayit.YerTeklifiniReddet(kayit.Id));
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void OrtaDugme_MouseEnter(object? sender, EventArgs e)

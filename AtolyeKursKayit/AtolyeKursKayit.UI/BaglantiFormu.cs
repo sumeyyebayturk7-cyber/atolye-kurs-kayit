@@ -21,39 +21,60 @@ namespace AtolyeKursKayit.UI
         // Veritabanı adı elle değiştirilmediyse "db_" + öğrenci numarası olarak kendiliğinden dolar.
         private void TxtKullanici_TextChanged(object? sender, EventArgs e)
         {
-            if (!_veritabaniElleDegisti)
-                txtVeritabani.Text = txtKullanici.Text.Trim().Length == 0 ? "" : "db_" + txtKullanici.Text.Trim();
+            try
+            {
+                if (!_veritabaniElleDegisti)
+                    txtVeritabani.Text = txtKullanici.Text.Trim().Length == 0 ? "" : "db_" + txtKullanici.Text.Trim();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void TxtVeritabani_KeyPress(object? sender, KeyPressEventArgs e)
         {
-            _veritabaniElleDegisti = true;
+            try
+            {
+                _veritabaniElleDegisti = true;
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnBaglan_Click(object? sender, EventArgs e)
         {
-            lblHata.Text = "";
-            btnBaglan.Enabled = false;
-            btnBaglan.Text = "Bağlanılıyor...";
-            Cursor = Cursors.WaitCursor;
-            Refresh();
-
-            IslemSonucu sonuc = Servisler.MySqlIleBaglan(txtSunucu.Text, txtPort.Text, txtVeritabani.Text,
-                txtKullanici.Text, txtSifre.Text, out Servisler? servisler);
-
-            Cursor = Cursors.Default;
-            btnBaglan.Enabled = true;
-            btnBaglan.Text = "Bağlan";
-
-            if (!sonuc.Basarili)
+            try
             {
-                lblHata.Text = sonuc.Mesaj;
-                return;
-            }
+                lblHata.Text = "";
+                btnBaglan.Enabled = false;
+                btnBaglan.Text = "Bağlanılıyor...";
+                Cursor = Cursors.WaitCursor;
+                Refresh();
 
-            Servisler = servisler;
-            DialogResult = DialogResult.OK;
-            Close();
+                IslemSonucu sonuc = Servisler.MySqlIleBaglan(txtSunucu.Text, txtPort.Text, txtVeritabani.Text,
+                    txtKullanici.Text, txtSifre.Text, out Servisler? servisler);
+
+                Cursor = Cursors.Default;
+                btnBaglan.Enabled = true;
+                btnBaglan.Text = "Bağlan";
+
+                if (!sonuc.Basarili)
+                {
+                    lblHata.Text = sonuc.Mesaj;
+                    return;
+                }
+
+                Servisler = servisler;
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void ChkSifreGoster_CheckedChanged(object? sender, EventArgs e)

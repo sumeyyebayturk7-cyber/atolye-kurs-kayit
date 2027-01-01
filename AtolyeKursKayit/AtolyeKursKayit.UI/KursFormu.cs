@@ -54,7 +54,14 @@ namespace AtolyeKursKayit.UI
 
         private void CmbKursAdi_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            SalonlariDoldur();
+            try
+            {
+                SalonlariDoldur();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void ListeyiYenile()
@@ -138,85 +145,120 @@ namespace AtolyeKursKayit.UI
 
         private void LstKurslar_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            Kurs? k = SeciliKurs();
-            if (k == null)
-                return;
+            try
+            {
+                Kurs? k = SeciliKurs();
+                if (k == null)
+                    return;
 
-            cmbKursAdi.SelectedItem = k.Ad;   // salon listesi de bu türe göre yenilenir
-            mtbTarih.Text = k.Tarih.ToString("ddMMyyyy");
-            cmbBaslangic.SelectedItem = k.Baslangic.ToString("hh\\:mm");
-            cmbBitis.SelectedItem = k.Bitis.ToString("hh\\:mm");
-            cmbSalon.SelectedIndex = _salonlar.FindIndex(s => s.Id == k.SalonId);
-            cmbEgitmen.SelectedIndex = _egitmenler.FindIndex(c => c.Id == k.EgitmenId);
-            txtKontenjan.Text = k.Kontenjan.ToString();
-            txtUcret.Text = k.SaatlikUcret.ToString();
+                cmbKursAdi.SelectedItem = k.Ad;   // salon listesi de bu türe göre yenilenir
+                mtbTarih.Text = k.Tarih.ToString("ddMMyyyy");
+                cmbBaslangic.SelectedItem = k.Baslangic.ToString("hh\\:mm");
+                cmbBitis.SelectedItem = k.Bitis.ToString("hh\\:mm");
+                cmbSalon.SelectedIndex = _salonlar.FindIndex(s => s.Id == k.SalonId);
+                cmbEgitmen.SelectedIndex = _egitmenler.FindIndex(c => c.Id == k.EgitmenId);
+                txtKontenjan.Text = k.Kontenjan.ToString();
+                txtUcret.Text = k.SaatlikUcret.ToString();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnEkle_Click(object? sender, EventArgs e)
         {
-            Kurs? yeni = FormdanKursOlustur();
-            if (yeni == null)
-                return;
+            try
+            {
+                Kurs? yeni = FormdanKursOlustur();
+                if (yeni == null)
+                    return;
 
-            IslemSonucu sonuc = _servisler.Kurs.Ekle(yeni);
-            SonucuGoster(sonuc);
+                IslemSonucu sonuc = _servisler.Kurs.Ekle(yeni);
+                SonucuGoster(sonuc);
 
-            if (sonuc.Basarili)
-                ListeyiYenile();
+                if (sonuc.Basarili)
+                    ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnGuncelle_Click(object? sender, EventArgs e)
         {
-            Kurs? secili = SeciliKurs();
-            if (!KursSecildiMi(secili))
-                return;
+            try
+            {
+                Kurs? secili = SeciliKurs();
+                if (!KursSecildiMi(secili))
+                    return;
 
-            Kurs? guncel = FormdanKursOlustur();
-            if (guncel == null)
-                return;
+                Kurs? guncel = FormdanKursOlustur();
+                if (guncel == null)
+                    return;
 
-            guncel.Id = secili!.Id;
-            guncel.Aktif = secili.Aktif;
+                guncel.Id = secili!.Id;
+                guncel.Aktif = secili.Aktif;
 
-            IslemSonucu sonuc = _servisler.Kurs.Guncelle(guncel);
-            SonucuGoster(sonuc);
+                IslemSonucu sonuc = _servisler.Kurs.Guncelle(guncel);
+                SonucuGoster(sonuc);
 
-            if (sonuc.Basarili)
-                ListeyiYenile();
+                if (sonuc.Basarili)
+                    ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnPasifeAl_Click(object? sender, EventArgs e)
         {
-            Kurs? secili = SeciliKurs();
-            if (!KursSecildiMi(secili))
-                return;
+            try
+            {
+                Kurs? secili = SeciliKurs();
+                if (!KursSecildiMi(secili))
+                    return;
 
-            DialogResult cevap = MessageBox.Show($"\"{secili!.Ad}\" kursu pasife alınsın mı?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (cevap != DialogResult.Yes)
-                return;
+                DialogResult cevap = MessageBox.Show($"\"{secili!.Ad}\" kursu pasife alınsın mı?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (cevap != DialogResult.Yes)
+                    return;
 
-            IslemSonucu sonuc = _servisler.Kurs.PasifeAl(secili.Id);
-            SonucuGoster(sonuc);
+                IslemSonucu sonuc = _servisler.Kurs.PasifeAl(secili.Id);
+                SonucuGoster(sonuc);
 
-            if (sonuc.Basarili)
-                ListeyiYenile();
+                if (sonuc.Basarili)
+                    ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnSil_Click(object? sender, EventArgs e)
         {
-            Kurs? secili = SeciliKurs();
-            if (!KursSecildiMi(secili))
-                return;
+            try
+            {
+                Kurs? secili = SeciliKurs();
+                if (!KursSecildiMi(secili))
+                    return;
 
-            DialogResult cevap = MessageBox.Show($"\"{secili!.Ad}\" kursu silinsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (cevap != DialogResult.Yes)
-                return;
+                DialogResult cevap = MessageBox.Show($"\"{secili!.Ad}\" kursu silinsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (cevap != DialogResult.Yes)
+                    return;
 
-            IslemSonucu sonuc = _servisler.Kurs.Sil(secili.Id);
-            SonucuGoster(sonuc);
+                IslemSonucu sonuc = _servisler.Kurs.Sil(secili.Id);
+                SonucuGoster(sonuc);
 
-            if (sonuc.Basarili)
-                ListeyiYenile();
+                if (sonuc.Basarili)
+                    ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void OrtaDugme_MouseEnter(object? sender, EventArgs e)

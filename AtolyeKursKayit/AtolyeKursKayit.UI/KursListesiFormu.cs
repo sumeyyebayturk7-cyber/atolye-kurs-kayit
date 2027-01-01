@@ -71,49 +71,70 @@ namespace AtolyeKursKayit.UI
 
         private void CmbTur_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            ListeyiYenile();
+            try
+            {
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnKayitOl_Click(object? sender, EventArgs e)
         {
-            if (lstKurslar.SelectedIndex < 0)
+            try
             {
-                MessageBox.Show("Lütfen listeden bir kurs seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            Kurs secili = _gosterilenKurslar[lstKurslar.SelectedIndex];
-
-            // Yer varsa önce ödeme onayı istenir; kontenjan doluysa bekleme listesine alınacağı söylenir (ödeme alınmaz).
-            if (secili.Aktif && _servisler.Kayit.BosYerVarMi(secili.Id))
-            {
-                using var onay = new OdemeOnayFormu(secili);
-                if (onay.ShowDialog(this) != DialogResult.OK)
+                if (lstKurslar.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Lütfen listeden bir kurs seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
+                }
+
+                Kurs secili = _gosterilenKurslar[lstKurslar.SelectedIndex];
+
+                // Yer varsa önce ödeme onayı istenir; kontenjan doluysa bekleme listesine alınacağı söylenir (ödeme alınmaz).
+                if (secili.Aktif && _servisler.Kayit.BosYerVarMi(secili.Id))
+                {
+                    using var onay = new OdemeOnayFormu(secili);
+                    if (onay.ShowDialog(this) != DialogResult.OK)
+                        return;
+                }
+                else if (secili.Aktif)
+                {
+                    DialogResult cevap = MessageBox.Show("Bu kursun kontenjanı dolu. Bekleme listesine alınacaksınız; yer açılınca ödeme yapacaksınız. Devam edilsin mi?",
+                        "Bekleme listesi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (cevap != DialogResult.Yes)
+                        return;
+                }
+
+                IslemSonucu sonuc = _servisler.Kayit.KayitOl(_katilimci.Id, secili.Id);
+
+                if (sonuc.Basarili)
+                    MessageBox.Show(sonuc.Mesaj, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    MessageBox.Show(sonuc.Mesaj, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                ListeyiYenile();
             }
-            else if (secili.Aktif)
+            catch (Exception ex)
             {
-                DialogResult cevap = MessageBox.Show("Bu kursun kontenjanı dolu. Bekleme listesine alınacaksınız; yer açılınca ödeme yapacaksınız. Devam edilsin mi?",
-                    "Bekleme listesi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (cevap != DialogResult.Yes)
-                    return;
+                HataGosterici.Goster(ex);
             }
-
-            IslemSonucu sonuc = _servisler.Kayit.KayitOl(_katilimci.Id, secili.Id);
-
-            if (sonuc.Basarili)
-                MessageBox.Show(sonuc.Mesaj, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            else
-                MessageBox.Show(sonuc.Mesaj, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-            ListeyiYenile();
         }
 
         private void BtnKayitlarim_Click(object? sender, EventArgs e)
         {
-            using var pencere = new KayitlarimFormu(_servisler, _katilimci);
-            pencere.ShowDialog(this);
-            ListeyiYenile();
+            try
+            {
+                using var pencere = new KayitlarimFormu(_servisler, _katilimci);
+                pencere.ShowDialog(this);
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void OrtaDugme_MouseEnter(object? sender, EventArgs e)

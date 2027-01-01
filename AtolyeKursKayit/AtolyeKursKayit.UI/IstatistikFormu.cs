@@ -24,14 +24,21 @@ namespace AtolyeKursKayit.UI
 
         private void IstatistikFormu_Shown(object? sender, EventArgs e)
         {
-            if (_kullanici.Rol == Rol.Yonetici)
-                YoneticiGorunumu();
-            else if (_kullanici.Rol == Rol.Egitmen)
-                EgitmenGorunumu();
-            else if (_kullanici.Rol == Rol.Calisan)
-                CalisanGorunumu();
-            else
-                KatilimciGorunumu();
+            try
+            {
+                if (_kullanici.Rol == Rol.Yonetici)
+                    YoneticiGorunumu();
+                else if (_kullanici.Rol == Rol.Egitmen)
+                    EgitmenGorunumu();
+                else if (_kullanici.Rol == Rol.Calisan)
+                    CalisanGorunumu();
+                else
+                    KatilimciGorunumu();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         // ---------------- Yönetici ----------------
