@@ -5,7 +5,8 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlSalonDeposu : MySqlDepoTemeli, ISalonDeposu
     {
-        private readonly KisaOnbellek<Salon> _onbellek = new KisaOnbellek<Salon>();
+        private readonly KisaOnbellek<Salon> _onbellek = new KisaOnbellek<Salon>(
+            s => new Salon { Id = s.Id, Ad = s.Ad, KursTuru = s.KursTuru });
 
         public MySqlSalonDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 

@@ -23,6 +23,10 @@ namespace AtolyeKursKayit.BLL
         {
             kurs.Aktif = true;
 
+            // Başlangıç zamanı geçmiş bir kurs eklenemez.
+            if (kurs.Tarih.Date.Add(kurs.Baslangic) <= DateTime.Now)
+                return IslemSonucu.Hata("Geçmiş bir tarihe ya da saati geçmiş bir kurs eklenemez.");
+
             IslemSonucu? hata = KurallariKontrolEt(kurs);
             if (hata != null)
                 return hata;
@@ -34,6 +38,14 @@ namespace AtolyeKursKayit.BLL
 
         public IslemSonucu Guncelle(Kurs kurs)
         {
+            // Tarih ya da başlangıç saati değiştiriliyorsa yeni zaman geçmişte olamaz.
+            // (Tarihi geçmiş bir kursun sadece diğer bilgileri düzeltilebilir.)
+            Kurs? eski = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kurs.Id);
+            DateTime yeniBaslangic = kurs.Tarih.Date.Add(kurs.Baslangic);
+            bool zamanDegisti = eski == null || eski.Tarih.Date.Add(eski.Baslangic) != yeniBaslangic;
+            if (zamanDegisti && yeniBaslangic <= DateTime.Now)
+                return IslemSonucu.Hata("Kursun tarihi geçmiş bir zamana alınamaz.");
+
             IslemSonucu? hata = KurallariKontrolEt(kurs);
             if (hata != null)
                 return hata;

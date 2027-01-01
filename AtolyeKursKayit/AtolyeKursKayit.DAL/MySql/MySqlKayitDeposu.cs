@@ -5,7 +5,8 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlKayitDeposu : MySqlDepoTemeli, IKayitDeposu
     {
-        private readonly KisaOnbellek<Kayit> _onbellek = new KisaOnbellek<Kayit>();
+        private readonly KisaOnbellek<Kayit> _onbellek = new KisaOnbellek<Kayit>(
+            k => Kayit.Yukle(k.Id, k.KatilimciId, k.KursId, k.Durum, k.KayitZamani, k.Katildi, k.Odendi, k.OdenenTutar, k.IadeEdildi, k.OdemeZamani));
 
         public MySqlKayitDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 

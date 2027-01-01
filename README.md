@@ -47,6 +47,7 @@ UML sınıf diyagramı: `docs/uml/sinif-diyagrami.drawio` (Sayfa-1: kurs ve kay�
 - Kurs ekleme, güncelleme, pasife alma ve silme (kaydı olan kurs silinemez, pasife alınır).
 - Aynı salonda ya da aynı eğitmende saatleri çakışan iki kurs olamaz.
 - Katılımcı saatleri çakışan iki kursa kayıt olamaz.
+- Geçmiş bir tarihe kurs eklenemez; başlamış ya da tarihi geçmiş kursa kayıt olunamaz.
 - Kontenjan doluysa bekleme listesine alınma; yer açılınca sıradakine yer teklif edilmesi, kabul ya da red.
 - Günlük atölye grupları: kurs, salon, eğitmen, kayıtlı, bekleyen ve boş yer sayıları.
 - Yoklama: kayıtlı katılımcılar için "Geldi / Gelmedi".

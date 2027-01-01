@@ -5,7 +5,8 @@ namespace AtolyeKursKayit.DAL
 {
     public class MySqlGirisKaydiDeposu : MySqlDepoTemeli, IGirisKaydiDeposu
     {
-        private readonly KisaOnbellek<GirisKaydi> _onbellek = new KisaOnbellek<GirisKaydi>();
+        private readonly KisaOnbellek<GirisKaydi> _onbellek = new KisaOnbellek<GirisKaydi>(
+            g => new GirisKaydi { Id = g.Id, KullaniciId = g.KullaniciId, Zaman = g.Zaman });
 
         public MySqlGirisKaydiDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 

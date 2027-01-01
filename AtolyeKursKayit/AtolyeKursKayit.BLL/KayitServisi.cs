@@ -31,6 +31,9 @@ namespace AtolyeKursKayit.BLL
             if (!kurs.Aktif)
                 return IslemSonucu.Hata("Bu kurs aktif değil, kayıt yapılamaz.");
 
+            if (KursBasladiMi(kurs))
+                return IslemSonucu.Hata("Bu kurs başladı ya da tarihi geçti, kayıt yapılamaz.");
+
             List<Kayit> kisininKayitlari = _kayitDeposu.Listele()
                 .Where(k => k.KatilimciId == katilimciId && k.Durum != KayitDurumu.Iptal)
                 .ToList();
@@ -95,11 +98,15 @@ namespace AtolyeKursKayit.BLL
             if (kayit == null)
                 return IslemSonucu.Hata("Kayıt bulunamadı.");
 
+            // Kontrol, kayıt değiştirilmeden önce yapılır.
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kayit.KursId);
+            if (kurs != null && KursBasladiMi(kurs))
+                return IslemSonucu.Hata("Bu kurs başladı ya da tarihi geçti, yer teklifi artık kabul edilemez.");
+
             if (!kayit.OnayVer())
                 return IslemSonucu.Hata("Bu kayıt için bekleyen bir yer teklifi yok.");
 
             // Yer kesinleşti: ödeme şimdi alınır.
-            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kayit.KursId);
             string odemeMesaji = "";
             if (kurs != null && kayit.OdemeAl(kurs.ToplamUcret()))
                 odemeMesaji = $" Ödenen tutar: {TutarYazisi(kurs.ToplamUcret())}.";
@@ -152,6 +159,11 @@ namespace AtolyeKursKayit.BLL
 
         private void SiradakineYerTeklifEt(int kursId)
         {
+            // Başlamış bir kurs için yer teklif edilmez.
+            Kurs? kurs = _kursDeposu.Listele().FirstOrDefault(k => k.Id == kursId);
+            if (kurs == null || KursBasladiMi(kurs))
+                return;
+
             Kayit? siradaki = _kayitDeposu.Listele()
                 .Where(k => k.KursId == kursId && k.Durum == KayitDurumu.Beklemede)
                 .OrderBy(k => k.KayitZamani)
@@ -163,6 +175,11 @@ namespace AtolyeKursKayit.BLL
 
             siradaki.YerTeklifEt();
             _kayitDeposu.Guncelle(siradaki);
+        }
+
+        private static bool KursBasladiMi(Kurs kurs)
+        {
+            return kurs.Tarih.Date.Add(kurs.Baslangic) <= DateTime.Now;
         }
     }
 }

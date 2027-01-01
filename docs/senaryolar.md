@@ -21,6 +21,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 | 6 | Kaydı olan kursu silme, pasife alma | Başarısız + başarılı | ✅ | ✅ |
 | 7 | Yanlış şifreyle giriş | Başarısız + başarılı | ✅ | ✅ |
 | 8 | Program açıkken bağlantının kopması | Başarısız | ✅ | ☐ |
+| 9 | Geçmiş tarihli kurs ve kayıt | Başarısız + başarılı | ✅ | ☐ |
 
 ---
 
@@ -134,6 +135,21 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   3. İşlem normal şekilde yapılır.
 - **Gerçekleşen sonuç:**
   - Otomatik: Bağlandıktan sonra yerel MySQL sunucusu durduruldu; bir sonraki okumada beklenen uyarı metni üretildi.
+  - Programdan: ☐
+
+## Senaryo 9: Geçmiş tarihli kurs ve kayıt
+
+- **Başlangıç verisi:** Yönetici hesabı ve bir katılımcı hesabı.
+- **Adımlar:**
+  1. **Kurs yönetimi**'nde dünün tarihiyle bir kurs eklemeyi deneyin.
+  2. Aynı kursu yarının tarihiyle ekleyin.
+  3. Tarihi geçmiş bir kursa katılımcıyla kayıt olmayı deneyin.
+- **Beklenen sonuç:**
+  1. "Geçmiş bir tarihe ya da saati geçmiş bir kurs eklenemez." `kurslar` tablosu değişmez.
+  2. "Kurs eklendi."
+  3. "Bu kurs başladı ya da tarihi geçti, kayıt yapılamaz." `kayitlar` tablosu değişmez.
+- **Gerçekleşen sonuç:**
+  - Otomatik: 1. ve 3. adımlar beklenen mesajlarla reddedildi, 2. adım eklendi. Kursun tarihini geçmişe alan güncelleme de reddedildi; sadece kontenjanı değiştiren güncelleme kabul edildi.
   - Programdan: ☐
 
 ---

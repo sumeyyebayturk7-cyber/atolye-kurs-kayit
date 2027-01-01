@@ -6,7 +6,8 @@ namespace AtolyeKursKayit.DAL
     // Hesaplar silinmez: depoda Sil metodu bilerek yoktur.
     public class MySqlKullaniciDeposu : MySqlDepoTemeli, IKullaniciDeposu
     {
-        private readonly KisaOnbellek<Kullanici> _onbellek = new KisaOnbellek<Kullanici>();
+        private readonly KisaOnbellek<Kullanici> _onbellek = new KisaOnbellek<Kullanici>(
+            u => new Kullanici { Id = u.Id, Ad = u.Ad, Soyad = u.Soyad, SifreOzeti = u.SifreOzeti, Tuz = u.Tuz, Rol = u.Rol, KisiId = u.KisiId, KayitZamani = u.KayitZamani, SonGiris = u.SonGiris });
 
         public MySqlKullaniciDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 
