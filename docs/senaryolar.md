@@ -5,7 +5,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 **Nasıl denendi**
 
 1. **Otomatik deneme (yerel MySQL):** Aynı tablolarla kurulmuş boş bir MySQL (MariaDB 10.11) veritabanında, servis katmanı üzerinden çalıştırıldı. Her reddedilen işlemden sonra ilgili tablonun satır sayısına bakıldı.
-2. **Programdan deneme:** Senaryo 2–7, her ekran eklenirken ekip tarafından programın ekranlarından denendi (veritabanı bağlantısından önce, bellek depolarıyla). İş kuralları BLL'de olduğu için depo değişince davranış değişmez. Senaryo 1, 28.12.2026'da okulun MySQL 8.0 sunucusunda (VPN ile) programdan denendi.
+2. **Programdan deneme:** Senaryo 2–7, her ekran eklenirken ekip tarafından programın ekranlarından denendi (veritabanı bağlantısından önce, bellek depolarıyla). İş kuralları BLL'de olduğu için depo değişince davranış değişmez. Okulun MySQL 8.0 sunucusunda (VPN ile) programdan da denendi: Senaryo 1 (28.12.2026); Senaryo 2, 3, 4 (28.12.2026); Senaryo 5, 8, 9 (01.01.2027).
 
 **Başlangıç:** `database/kurulum.sql` (12 salon, 6 personel) ve `database/ornek-veri.sql` (5 örnek kurs). Program ilk bağlantıda tabloları kendisi de kurar.
 
@@ -20,8 +20,8 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
 | 5 | Kontenjan, bekleme listesi, iptal ve iade | Başarılı | ✅ | ✅ |
 | 6 | Kaydı olan kursu silme, pasife alma | Başarısız + başarılı | ✅ | ✅ |
 | 7 | Yanlış şifreyle giriş | Başarısız + başarılı | ✅ | ✅ |
-| 8 | Program açıkken bağlantının kopması | Başarısız | ✅ | ☐ |
-| 9 | Geçmiş tarihli kurs ve kayıt | Başarısız + başarılı | ✅ | ☐ |
+| 8 | Program açıkken bağlantının kopması | Başarısız | ✅ | ✅ |
+| 9 | Geçmiş tarihli kurs ve kayıt | Başarısız + başarılı | ✅ | ✅ |
 
 ---
 
@@ -52,7 +52,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. "Hesabınız oluşturuldu. Şimdi giriş yapabilirsiniz."
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda beklenen uyarı geldi; `katilimcilar` = 0, `kullanicilar` = 1 (sadece yönetici), yani tabloya bir şey eklenmedi. 2. adımda hesap açıldı.
-  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
+  - Programdan (28.12.2026, okul sunucusu): Ekranda beklenen mesaj görüldü.
 
 ## Senaryo 3: Aynı salonda çakışan kurs
 
@@ -65,7 +65,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. "Bu salonda aynı saatte "Seramik Atölyesi" kursu var." `kurslar` tablosu değişmez.
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adım eklendi. 2. adımda beklenen uyarı geldi; `kurslar` = 1 olarak kaldı. Ayrıca Takı Tasarımı kursunu Seramik Salonu 1'e koyma denemesi de "sadece Seramik Atölyesi kursları içindir" uyarısıyla reddedildi (ekranda salon listesi zaten türe göre süzülür).
-  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
+  - Programdan (28.12.2026, okul sunucusu): Ekranda beklenen mesaj görüldü.
 
 ## Senaryo 4: Kursa kayıt, ödeme ve çakışan kayıt
 
@@ -78,7 +78,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   2. "Bu saatte "Seramik Atölyesi" kursunuz var. Saatleri çakışan iki kursa kayıt olamazsınız." `kayitlar` tablosuna satır eklenmez.
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda 300 TL ödenerek kayıt yapıldı. 2. adımda beklenen uyarı geldi; katılımcının kayıt sayısı 1 olarak kaldı.
-  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
+  - Programdan (28.12.2026, okul sunucusu): Ekranda beklenen mesaj görüldü.
 
 ## Senaryo 5: Kontenjan, bekleme listesi, iptal ve iade
 
@@ -93,7 +93,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   3. "Katılımınız onaylandı. Kursa kaydınız yapıldı. Ödenen tutar: 300 TL."
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. adımda bekleme listesine alındı. 2. adımda 300 TL iade edildi ve ikinci katılımcının durumu "Onay bekliyor" oldu. 3. adımda ödeme alındı; ödenmiş ve iade edilmemiş kayıt sayısı 1.
-  - Programdan: Ekranda beklenen mesaj görüldü (geliştirme sırasında denendi).
+  - Programdan (01.01.2027, okul sunucusu): 5 Ocak tarihli, kontenjanı 1 olan kursla denendi; bekleme, 200 TL iade ve yer teklifinin kabulü beklendiği gibi çalıştı.
 
 ## Senaryo 6: Kaydı olan kursu silme, pasife alma
 
@@ -135,7 +135,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   3. İşlem normal şekilde yapılır.
 - **Gerçekleşen sonuç:**
   - Otomatik: Bağlandıktan sonra yerel MySQL sunucusu durduruldu; bir sonraki okumada beklenen uyarı metni üretildi.
-  - Programdan: ☐
+  - Programdan (01.01.2027, okul sunucusu): Program açıkken VPN kesildi; Kurslar'a tıklanınca birkaç saniye içinde uyarı çıktı, program kapanmadı. VPN bağlanınca liste normal açıldı.
 
 ## Senaryo 9: Geçmiş tarihli kurs ve kayıt
 
@@ -150,7 +150,7 @@ Yönergeye göre başarılı ve başarısız işlemleri kapsayan senaryolar. Her
   3. "Bu kurs başladı ya da tarihi geçti, kayıt yapılamaz." `kayitlar` tablosu değişmez.
 - **Gerçekleşen sonuç:**
   - Otomatik: 1. ve 3. adımlar beklenen mesajlarla reddedildi, 2. adım eklendi. Kursun tarihini geçmişe alan güncelleme de reddedildi; sadece kontenjanı değiştiren güncelleme kabul edildi.
-  - Programdan: ☐
+  - Programdan (01.01.2027, okul sunucusu): 31.12.2026 tarihli kurs eklenmek istendi; beklenen uyarı çıktı ve kurs eklenmedi.
 
 ---
 
