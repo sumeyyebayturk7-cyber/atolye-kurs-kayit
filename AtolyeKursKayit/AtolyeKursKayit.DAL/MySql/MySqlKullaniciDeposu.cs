@@ -6,10 +6,14 @@ namespace AtolyeKursKayit.DAL
     // Hesaplar silinmez: depoda Sil metodu bilerek yoktur.
     public class MySqlKullaniciDeposu : MySqlDepoTemeli, IKullaniciDeposu
     {
+        private readonly KisaOnbellek<Kullanici> _onbellek = new KisaOnbellek<Kullanici>(
+            u => new Kullanici { Id = u.Id, Ad = u.Ad, Soyad = u.Soyad, SifreOzeti = u.SifreOzeti, Tuz = u.Tuz, Rol = u.Rol, KisiId = u.KisiId, KayitZamani = u.KayitZamani, SonGiris = u.SonGiris });
+
         public MySqlKullaniciDeposu(string baglantiCumlesi) : base(baglantiCumlesi) { }
 
         public void Ekle(Kullanici kullanici)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand(
                 @"INSERT INTO kullanicilar (ad, soyad, sifre_ozeti, tuz, rol, kisi_id, kayit_zamani, son_giris)
@@ -19,7 +23,9 @@ namespace AtolyeKursKayit.DAL
             kullanici.Id = (int)komut.LastInsertedId;
         }
 
-        public List<Kullanici> Listele()
+        public List<Kullanici> Listele() => _onbellek.Al(Oku);
+
+        private List<Kullanici> Oku()
         {
             var liste = new List<Kullanici>();
             using var baglanti = BaglantiAc();
@@ -46,6 +52,7 @@ namespace AtolyeKursKayit.DAL
 
         public void Guncelle(Kullanici kullanici)
         {
+            _onbellek.Temizle();
             using var baglanti = BaglantiAc();
             using var komut = new MySqlCommand(
                 @"UPDATE kullanicilar SET ad = @ad, soyad = @soyad, sifre_ozeti = @ozet, tuz = @tuz, rol = @rol,

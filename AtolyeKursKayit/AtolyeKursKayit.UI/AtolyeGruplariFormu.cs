@@ -54,7 +54,14 @@ namespace AtolyeKursKayit.UI
 
         private void MtbTarih_TextChanged(object? sender, EventArgs e)
         {
-            ListeyiYenile();
+            try
+            {
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
     }
 }

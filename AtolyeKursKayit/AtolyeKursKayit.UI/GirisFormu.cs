@@ -19,27 +19,41 @@ namespace AtolyeKursKayit.UI
 
         private void BtnGiris_Click(object? sender, EventArgs e)
         {
-            GirisSonucu sonuc = _servisler.Hesap.GirisYap(txtAd.Text, txtSoyad.Text, txtSifre.Text);
-
-            if (!sonuc.Basarili)
+            try
             {
-                lblHata.Text = sonuc.Mesaj;
-                txtSifre.Clear();
-                txtSifre.Focus();
-                return;
-            }
+                GirisSonucu sonuc = _servisler.Hesap.GirisYap(txtAd.Text, txtSoyad.Text, txtSifre.Text);
 
-            GirisYapan = sonuc.Kullanici;
-            OncekiGiris = sonuc.OncekiGiris;
-            DialogResult = DialogResult.OK;
-            Close();
+                if (!sonuc.Basarili)
+                {
+                    lblHata.Text = sonuc.Mesaj;
+                    txtSifre.Clear();
+                    txtSifre.Focus();
+                    return;
+                }
+
+                GirisYapan = sonuc.Kullanici;
+                OncekiGiris = sonuc.OncekiGiris;
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void LblKayitOl_Click(object? sender, EventArgs e)
         {
-            // Retry = "kayıt ekranına geç" anlamında kullanılıyor.
-            DialogResult = DialogResult.Retry;
-            Close();
+            try
+            {
+                // Retry = "kayıt ekranına geç" anlamında kullanılıyor.
+                DialogResult = DialogResult.Retry;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void ChkSifreGoster_CheckedChanged(object? sender, EventArgs e)

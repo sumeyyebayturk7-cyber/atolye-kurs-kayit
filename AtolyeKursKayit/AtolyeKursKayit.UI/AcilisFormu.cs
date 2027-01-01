@@ -17,25 +17,46 @@ namespace AtolyeKursKayit.UI
         // Program ilk açıldığında hiç yönetici yoksa önce yönetici hesabı oluşturulur.
         private void AcilisFormu_Shown(object? sender, EventArgs e)
         {
-            if (_servisler.Hesap.YoneticiVarMi())
-                return;
-
-            using var pencere = new YoneticiOlusturFormu(_servisler);
-            if (pencere.ShowDialog(this) != DialogResult.OK)
+            try
             {
-                MessageBox.Show("Yönetici hesabı oluşturulmadan program kullanılamaz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                Close();
+                if (_servisler.Hesap.YoneticiVarMi())
+                    return;
+
+                using var pencere = new YoneticiOlusturFormu(_servisler);
+                if (pencere.ShowDialog(this) != DialogResult.OK)
+                {
+                    MessageBox.Show("Yönetici hesabı oluşturulmadan program kullanılamaz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
             }
         }
 
         private void BtnGirisYap_Click(object? sender, EventArgs e)
         {
-            GirisEkraniniAc();
+            try
+            {
+                GirisEkraniniAc();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnKayitOl_Click(object? sender, EventArgs e)
         {
-            KayitEkraniniAc();
+            try
+            {
+                KayitEkraniniAc();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void GirisEkraniniAc()

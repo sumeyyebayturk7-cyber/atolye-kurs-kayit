@@ -76,17 +76,38 @@ namespace AtolyeKursKayit.UI
 
         private void CmbKurs_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            ListeyiYenile();
+            try
+            {
+                ListeyiYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnGeldi_Click(object? sender, EventArgs e)
         {
-            YoklamaYap(true);
+            try
+            {
+                YoklamaYap(true);
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnGelmedi_Click(object? sender, EventArgs e)
         {
-            YoklamaYap(false);
+            try
+            {
+                YoklamaYap(false);
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void OrtaDugme_MouseEnter(object? sender, EventArgs e)

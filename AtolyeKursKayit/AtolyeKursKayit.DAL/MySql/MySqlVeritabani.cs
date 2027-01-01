@@ -16,7 +16,9 @@ namespace AtolyeKursKayit.DAL
                 UserID = kullanici,
                 Password = sifre,
                 CharacterSet = "utf8mb4",
-                SslMode = MySqlSslMode.Preferred
+                SslMode = MySqlSslMode.Preferred,
+                // Bağlantı koptuğunda program 15 saniye beklemesin; 5 saniyede uyarı gösterilsin.
+                ConnectionTimeout = 5
             };
             return b.ConnectionString;
         }
@@ -33,6 +35,17 @@ namespace AtolyeKursKayit.DAL
             {
                 throw new InvalidOperationException(HataMesaji(ex), ex);
             }
+        }
+
+        // Program çalışırken bağlantı koparsa (VPN kapandı, ağ gitti) fırlayan hatayı tanır.
+        public static bool BaglantiHatasiMi(Exception ex)
+        {
+            for (Exception? e = ex; e != null; e = e.InnerException)
+            {
+                if (e is MySqlException || e is System.Net.Sockets.SocketException || e is TimeoutException || e is IOException)
+                    return true;
+            }
+            return false;
         }
 
         private static string HataMesaji(MySqlException ex)

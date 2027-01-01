@@ -14,17 +14,24 @@ namespace AtolyeKursKayit.UI
 
         private void BtnOlustur_Click(object? sender, EventArgs e)
         {
-            IslemSonucu sonuc = _servisler.Hesap.YoneticiOlustur(txtAd.Text, txtSoyad.Text, txtSifre.Text);
-
-            if (!sonuc.Basarili)
+            try
             {
-                lblHata.Text = sonuc.Mesaj;
-                return;
-            }
+                IslemSonucu sonuc = _servisler.Hesap.YoneticiOlustur(txtAd.Text, txtSoyad.Text, txtSifre.Text);
 
-            MessageBox.Show(sonuc.Mesaj + " Şimdi bu hesapla giriş yapabilirsiniz.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            DialogResult = DialogResult.OK;
-            Close();
+                if (!sonuc.Basarili)
+                {
+                    lblHata.Text = sonuc.Mesaj;
+                    return;
+                }
+
+                MessageBox.Show(sonuc.Mesaj + " Şimdi bu hesapla giriş yapabilirsiniz.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void ChkSifreGoster_CheckedChanged(object? sender, EventArgs e)

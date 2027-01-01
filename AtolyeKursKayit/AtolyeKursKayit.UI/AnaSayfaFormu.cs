@@ -34,16 +34,23 @@ namespace AtolyeKursKayit.UI
 
         private void AnaSayfaFormu_Shown(object? sender, EventArgs e)
         {
-            if (!_konumlarOkundu)
+            try
             {
-                _ustBolumTop = pnlProgram.Top;
-                _altBolumFarki = pnlAlt.Top - pnlProgram.Top;
-                _satirMetinSol = lblSatir1.Left;
-                _satirAvatarSol = lblSatirAvatar1.Left;
-                _konumlarOkundu = true;
-            }
+                if (!_konumlarOkundu)
+                {
+                    _ustBolumTop = pnlProgram.Top;
+                    _altBolumFarki = pnlAlt.Top - pnlProgram.Top;
+                    _satirMetinSol = lblSatir1.Left;
+                    _satirAvatarSol = lblSatirAvatar1.Left;
+                    _konumlarOkundu = true;
+                }
 
-            VerileriYenile();
+                VerileriYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         // ---------------- Sol menü ----------------
@@ -106,32 +113,46 @@ namespace AtolyeKursKayit.UI
 
         private void MenuDugme_Click(object? sender, EventArgs e)
         {
-            if (sender == btnAnaSayfa)
-                return;
+            try
+            {
+                if (sender == btnAnaSayfa)
+                    return;
 
-            Form? pencere = null;
-            if (sender == btnKurslar && _katilimci != null) pencere = new KursListesiFormu(_servisler, _katilimci);
-            else if (sender == btnKayitlarim && _katilimci != null) pencere = new KayitlarimFormu(_servisler, _katilimci);
-            else if (sender == btnSalonlar) pencere = new SalonFormu(_servisler);
-            else if (sender == btnKursYonetimi) pencere = new KursFormu(_servisler);
-            else if (sender == btnGruplar) pencere = new AtolyeGruplariFormu(_servisler);
-            else if (sender == btnYoklama) pencere = new YoklamaFormu(_servisler);
-            else if (sender == btnKullanicilar) pencere = new KullanicilarFormu(_servisler);
-            else if (sender == btnIstatistik) pencere = new IstatistikFormu(_servisler, _kullanici);
+                Form? pencere = null;
+                if (sender == btnKurslar && _katilimci != null) pencere = new KursListesiFormu(_servisler, _katilimci);
+                else if (sender == btnKayitlarim && _katilimci != null) pencere = new KayitlarimFormu(_servisler, _katilimci);
+                else if (sender == btnSalonlar) pencere = new SalonFormu(_servisler);
+                else if (sender == btnKursYonetimi) pencere = new KursFormu(_servisler);
+                else if (sender == btnGruplar) pencere = new AtolyeGruplariFormu(_servisler);
+                else if (sender == btnYoklama) pencere = new YoklamaFormu(_servisler);
+                else if (sender == btnKullanicilar) pencere = new KullanicilarFormu(_servisler);
+                else if (sender == btnIstatistik) pencere = new IstatistikFormu(_servisler, _kullanici);
 
-            if (pencere == null)
-                return;
+                if (pencere == null)
+                    return;
 
-            using (pencere)
-                pencere.ShowDialog(this);
+                using (pencere)
+                    pencere.ShowDialog(this);
 
-            // Açılan pencerede yapılan değişiklikler ana sayfaya yansısın.
-            VerileriYenile();
+                // Açılan pencerede yapılan değişiklikler ana sayfaya yansısın.
+                VerileriYenile();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void BtnCikis_Click(object? sender, EventArgs e)
         {
-            Close();
+            try
+            {
+                Close();
+            }
+            catch (Exception ex)
+            {
+                HataGosterici.Goster(ex);
+            }
         }
 
         private void MenuDugme_MouseEnter(object? sender, EventArgs e)
