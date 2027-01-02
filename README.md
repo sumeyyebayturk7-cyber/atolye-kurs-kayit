@@ -1,5 +1,11 @@
 # Atölye ve Kısa Kurs Kayıt Sistemi
 
+> **Teslim dosyaları**
+> - 📄 Proje raporu: [docs/Proje_Raporu.pdf](docs/Proje_Raporu.pdf)
+> - 🎬 Tanıtım videosu (90 sn): [docs/Proje_Tanitim.mp4](docs/Proje_Tanitim.mp4)
+> - 🧪 Senaryolar ve sonuçları: [docs/senaryolar.md](docs/senaryolar.md) · Veri modeli: [docs/veri-modeli.md](docs/veri-modeli.md)
+> - 🗄️ Veritabanı betikleri: [database/](database/)
+
 Nesne Yönelimli Programlama (IYZ2209) dersi dönem projesi — G23
 
 ## Amaç
@@ -37,7 +43,7 @@ https://github.com/users/sumeyyebayturk7-cyber/projects/1
 
 Servisler sadece `I...Deposu` arayüzlerini bilir. Hangi depoyla çalışılacağını `Servisler` sınıfı seçer: programda MySQL depoları kullanılır, iş kuralları depodan bağımsızdır.
 
-Proje raporu: `docs/Proje_Raporu.pdf`. Tanıtım videosu: `docs/Proje_Tanitim.mp4`.
+Proje raporu: [docs/Proje_Raporu.pdf](docs/Proje_Raporu.pdf). Tanıtım videosu: [docs/Proje_Tanitim.mp4](docs/Proje_Tanitim.mp4).
 
 UML sınıf diyagramı: `docs/uml/sinif-diyagrami.drawio` (Sayfa-1: kurs ve kayıt sınıfları, Sayfa-2: hesaplar). Veri modeli (tablolar ve ilişkiler): `docs/veri-modeli.md`.
 
